@@ -42,7 +42,7 @@ _No entries yet. Agents and contributors should add items here when issues are f
 - **Category:** component
 - **Severity:** medium
 - **Description:** No spec for Button hover/focus/active visual states.
-- **Suggested action:** Add button.md using components/_template.md
+- **Suggested action:** Add Button using src/components/_template/
 - **Owner:** design system team
 
 -->

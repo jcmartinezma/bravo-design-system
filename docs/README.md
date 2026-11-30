@@ -2,71 +2,69 @@
 title: Documentation
 status: draft
 owner: community
-update: August 18, 2026
+update: November 30, 2026
 ---
 
 # Documentation
 
-Human-facing map of this design-system starter. AI agents should start at root [AGENTS.md](https://github.com/jcmartinezma/bravo-design-system/tree/main/AGENTS.md).
+Human-facing map of this design-system starter. AI agents should start at root [AGENTS.md](../AGENTS.md).
 
 ## Suggested reading path
 
-1. [Get started](https://github.com/jcmartinezma/bravo-design-system/tree/main/README.md) — clone, tokens, and Storybook (starter pack).
+1. [Get started](../README.md) — clone, tokens, Storybook, and install-as-dependency.
 2. Vision — principles, voice, writing, agent workflow
-3. Foundations — tokens and guidelines
-4. Components and patterns — specs and examples
+3. Tokens — values under [`tokens/`](../tokens/)
+4. Components and guidelines — specs and examples
 5. Governance — how *your* system evolves
+
+## Live resources
+
+| Resource | Link |
+|----------|------|
+| Storybook | [bravo.jcmartinez.net](https://bravo.jcmartinez.net/) |
+| Figma | [Bravo Demo](https://www.figma.com/design/ArGL69PcOZxU1vSAjdXz5b/Bravo-Demo?node-id=295-1715) |
 
 ## Vision
 
 | Doc | Purpose |
 |-----|---------|
-| [Design principles](vision/design-principles) | Core principles with do/don't examples |
-| [Agentic workflow](vision/agentic-workflow) | How agents should read and extend the system |
-| [Voice and tone](vision/voice-and-tone) | Brand personality and tone by context |
-| [Writing guidelines](vision/writing-guidelines) | UI copy rules for labels, errors, empty states |
+| [Design principles](vision/design-principles.md) | Core principles with do/don't examples |
+| [Agentic workflow](vision/agentic-workflow.md) | How agents should read and extend the system |
+| [Voice and tone](vision/voice-and-tone.md) | Brand personality and tone by context |
+| [Writing guidelines](vision/writing-guidelines.md) | UI copy rules for labels, errors, empty states |
 
-## Foundations
+## Tokens
 
-Guideline docs live here; **values** live under [tokens/](https://github.com/jcmartinezma/bravo-design-system/tree/main/tokens).
-
-| Doc | Purpose |
-|-----|---------|
-| [Tokens](foundations/tokens) | Token layers, DTCG format, Figma mapping, CSS build |
-| [Color](foundations/color) | Color roles and contrast |
-| [Typography](foundations/typography) | Type scale and usage |
-| [Spacing](foundations/spacing) | Spacing scale and layout rhythm |
-| [Effects](foundations/effects) | Shadows and related effects |
-| [Motion](foundations/motion) | Duration, easing, reduced motion |
-| [Accessibility](foundations/accessibility) | WCAG baseline for the whole system |
+Token **values** live under [`tokens/`](../tokens/) (`core/`, `semantic/`, `composite/`, `theme/`). Browse them in Storybook foundations. After JSON changes, run `npm run tokens:build`.
 
 ## Components
 
-Single reusable UI elements. Copy [`components/_template/`](https://github.com/jcmartinezma/bravo-design-system/tree/main/docs/components/_template) (`metadata.json` + `spec.md`) to add a new spec.
+Single reusable UI elements. Specs are co-located with React code under [`src/components/`](../src/components/). Copy [`_template/`](../src/components/_template/) (`metadata.json` + `spec.md`) to add a new spec.
 
 | Doc | Purpose |
 |-----|---------|
-| [Button (example)](components/button) | Multi-variant button with Figma mapping |
+| [Button](../src/components/Button/spec.md) | Multi-variant button with Figma mapping |
+| [Badge](../src/components/Badge/spec.md) | Status / category label |
 
-**Component vs pattern:** a **component** is one element (Button, Input). A **pattern** combines components to solve a user scenario (empty state, form layout).
+**Component vs guideline:** a **component** is one element (Button, Badge). A **guideline** (pattern) combines components to solve a user scenario (empty state, form layout).
 
-## Patterns
+## Guidelines
 
 | Doc | Purpose |
 |-----|---------|
-| [_template.md](https://github.com/jcmartinezma/bravo-design-system/tree/main/docs/patterns/_template.md) | Template for new patterns |
-| [Empty state (example)](patterns/example-empty-state) | Filled example pattern |
+| [_template.md](guidelines/_template.md) | Template for new guidelines |
+| [Empty state (example)](guidelines/example-empty-state.md) | Filled example pattern |
 
 ## Governance
 
 | Doc | Purpose |
 |-----|---------|
-| [Contribution model](governance/contribution-model) | Who contributes and how |
-| [Versioning](governance/versioning) | How **your** docs and tokens version |
-| [Quality bar](governance/quality-bar) | Definition of done for specs |
-| [Decisions backlog](governance/decisions-backlog) | Open gaps and deferred decisions |
+| [Contribution model](governance/contribution-model.md) | Who contributes and how |
+| [Versioning](governance/versioning.md) | How **your** docs and tokens version |
+| [Quality bar](governance/quality-bar.md) | Definition of done for specs |
+| [Decisions backlog](governance/decisions-backlog.md) | Open gaps and deferred decisions |
 
 ## When you add or rename docs
 
 1. Update **this file** with links.
-2. Follow [quality-bar](governance/quality-bar).
+2. Follow [quality-bar](governance/quality-bar.md).

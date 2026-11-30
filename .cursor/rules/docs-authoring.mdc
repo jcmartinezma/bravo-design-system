@@ -1,6 +1,6 @@
 ---
 description: Markdown authoring standards for design system documentation
-globs: docs/**/*.{md,mdx}
+globs: docs/**/*.{md,mdx},src/components/**/*.md
 alwaysApply: false
 ---
 

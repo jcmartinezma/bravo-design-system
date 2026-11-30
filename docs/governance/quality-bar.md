@@ -2,50 +2,43 @@
 title: Quality Bar
 status: draft
 owner: community
-update: January 1, 2026
+update: November 30, 2026
 ---
 
 # Quality Bar
 
-Definition of done for documentation, patterns, and (future) components.
+Definition of done for documentation, guidelines, and components.
 
 ## All documentation
 
 - [ ] Frontmatter includes `title`, `status`, `owner` and `update`
 - [ ] Written in plain language; terms explained for beginners
 - [ ] Cross-links to related docs where helpful
-- [ ] Listed in [docs/README](/README) if new file
+- [ ] Listed in [docs/README](../README.md) if new file
 - [ ] No hardcoded design values without token names (when tokens exist)
-
-## Foundation docs
-
-- [ ] Explains what the category is and why it matters
-- [ ] Naming conventions documented for future tokens
-- [ ] Accessibility expectations included or linked
-- [ ] "When you add tokens" points to [tokens](../foundations/tokens)
 
 ## Component specs
 
-- [ ] Copied from **components/_template/** (`metadata.json` + `spec.md`)
+- [ ] Copied from **src/components/_template/** (`metadata.json` + `spec.md`)
 - [ ] Purpose, anatomy, variants, and states defined
 - [ ] **Accessibility** section complete (keyboard, ARIA, focus, contrast)
-- [ ] Content guidelines reference [writing-guidelines](../vision/writing-guidelines)
+- [ ] Content guidelines reference [writing-guidelines](../vision/writing-guidelines.md)
 
-## Pattern docs
+## Guideline docs
 
-- [ ] Copied from **patterns/_template.md**
+- [ ] Copied from **guidelines/_template.md**
 - [ ] Problem and solution stated clearly
-- [ ] Lists which components compose the pattern
+- [ ] Lists which components compose the guideline
 - [ ] Responsive and empty/error states considered
 - [ ] **Accessibility** section covers flow and announcements
 
 ## Review checklist (maintainers)
 
-- [ ] Aligns with [design-principles](../vision/design-principles)
+- [ ] Aligns with [design-principles](../vision/design-principles.md)
 - [ ] No duplicate guidance elsewhere (or cross-linked if intentional)
-- [ ] Open questions captured in [decisions-backlog](decisions-backlog)
+- [ ] Open questions captured in [decisions-backlog](decisions-backlog.md)
 
 ## Related docs
 
-- [Contribution model](contribution-model)
-- [Accessibility](../foundations/accessibility)
+- [Contribution model](contribution-model.md)
+- [Tokens](../../tokens/)

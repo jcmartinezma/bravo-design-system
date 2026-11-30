@@ -12,7 +12,7 @@ description: >-
 
 ## What a valid component is
 
-Each published component is a folder `docs/components/{slug}/` with **both**:
+Each published component is a folder `src/components/{Name}/` with **both**:
 
 - `metadata.json`
 - `spec.md`
@@ -23,7 +23,7 @@ Incomplete folders (only JSON or only markdown) are errors — report them so th
 
 ## Checks
 
-For every folder under `docs/components/` except `_` prefixes:
+For every folder under `src/components/` except `_` prefixes:
 
 1. Both files exist.
 2. `metadata.json` parses as JSON.

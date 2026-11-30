@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping improve the Agentic Design System starter. This project is docs-first: contributions are mostly markdown, agent rules, and governance — not application code in v1.
+Thank you for helping improve the Bravo Design System starter. Contributions cover docs, tokens, agent rules, and React components.
 
 ## Quick links
 
@@ -17,19 +17,20 @@ Small typos and clarifications are welcome.
 
 ### Add a component spec
 
-1. Copy [docs/components/_template/](docs/components/_template/) to `docs/components/your-component/`.
+1. Copy [src/components/_template/](src/components/_template/) to `src/components/YourComponent/`.
 2. Fill `metadata.json` and every section of `spec.md`, especially **Accessibility**.
 3. Add a row to the Components table in [docs/README.md](docs/README.md).
+4. If shipping React code, follow an existing component (Button/Badge) and export from `src/components/index.ts`.
 
-### Add a pattern
+### Add a guideline
 
-1. Copy [docs/patterns/_template.md](docs/patterns/_template.md) to `docs/patterns/your-pattern.md`.
+1. Copy [docs/guidelines/_template.md](docs/guidelines/_template.md) to `docs/guidelines/your-guideline.md`.
 2. Reference existing or planned components in the Composition table.
-3. Add a row to the Patterns table in [docs/README.md](docs/README.md).
+3. Add a row to the Guidelines table in [docs/README.md](docs/README.md).
 
-### Improve foundations or vision
+### Improve vision or tokens
 
-Edit files in `docs/foundations/` or `docs/vision/`. Keep language beginner-friendly. Link related docs.
+Edit files in `docs/vision/` or `tokens/`. Keep language beginner-friendly. Link related docs. Run `npm run tokens:build` after token JSON changes.
 
 ### Log open issues
 

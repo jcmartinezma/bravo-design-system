@@ -7,7 +7,7 @@ update: January 1, 2026
 
 # Pattern Name
 
-> Copy this file to `docs/patterns/{pattern-name}.md` and replace all placeholders.
+> Copy this file to `docs/guidelines/{pattern-name}.md` and replace all placeholders.
 
 ## Problem
 
@@ -73,8 +73,8 @@ Follow [writing-guidelines](../vision/writing-guidelines) and [voice-and-tone](.
 
 ## Related docs
 
-- [Component](../components/component-name.md)
-- [Foundation](../foundations/spacing)
+- [Component](../../src/components/Button/spec.md)
+- [Tokens](../../tokens/)
 
 ## Open questions
 

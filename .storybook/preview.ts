@@ -24,6 +24,11 @@ const preview: Preview = {
       disabled: true,
     },
     layout: 'centered',
+    options: {
+      storySort: {
+        order: ['Welcome', 'Foundations', 'Components', '*'],
+      },
+    },
   },
   globalTypes: {
     theme: {

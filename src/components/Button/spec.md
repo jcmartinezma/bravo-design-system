@@ -83,8 +83,6 @@ Example:
 
 ## Accessibility
 
-Baselines: [accessibility](../foundations/accessibility).
-
 - **Keyboard:** Focusable in tab order. Activate with **Enter** or **Space**.
 - **Focus:** Always show a visible focus indicator. Do not remove outlines without a token-backed replacement.
 - **Role:** Native `<button>` (or `role="button"` only when native is impossible). Use `type="button"` unless it submits a form (`type="submit"`).
@@ -93,7 +91,7 @@ Baselines: [accessibility](../foundations/accessibility).
 - **Loading:** Set `aria-busy="true"` while loading; announce completion via the resulting UI change (toast, navigation) rather than only a visual spinner.
 - **Contrast:** Label and icons must meet WCAG 2.1 AA against the button background in every appearance × state you ship.
 - **Target size:** Aim for at least **44×44 CSS px** hit area (padding can enlarge a visually smaller control).
-- **Motion:** Spinner and hover transitions honor `prefers-reduced-motion` — see [motion](../foundations/motion).
+- **Motion:** Spinner and hover transitions honor `prefers-reduced-motion` — see `tokens/semantic/motion.semantic.json` and `tokens/composite/transition.composite.json`.
 
 ## Tokens (when available)
 
@@ -119,7 +117,7 @@ Use **semantic** token names (and composites) — never hardcode hex or px in sp
 | Label typography | `text.size.xs` + `text.weight.medium` + `text.face.base` (large: `text.size.sm`) |
 | Hover / press motion | `transition.fast` (`motion.speed.fast` + `motion.easing.in-out`) |
 
-**Figma Variables:** bind fills, strokes, padding, gap, and radius to the **Semantic** collection (aliases into **Core**). Do not paste raw Core hex into the component. See [tokens](../foundations/tokens#figma-mapping).
+**Figma Variables:** bind fills, strokes, padding, gap, and radius to the **Semantic** collection (aliases into **Core**). Do not paste raw Core hex into the component. Values: [`tokens/`](../../../tokens/).
 
 ## Figma mapping
 
@@ -152,6 +150,6 @@ Appearance=Danger, Size=Small, State=Disabled
 
 ## Open questions
 
-Log unresolved items in [decisions-backlog](../governance/decisions-backlog).
+Log unresolved items in [decisions-backlog](../../../docs/governance/decisions-backlog.md).
 
 - …

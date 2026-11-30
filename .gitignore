@@ -25,3 +25,8 @@ dist-ssr
 
 *storybook.log
 storybook-static
+
+# Maintainer-only (not shipped with the starter)
+.cursor/AGENTS.dev.md
+.cursor/rules/project-dev.mdc
+.cursor/plans/

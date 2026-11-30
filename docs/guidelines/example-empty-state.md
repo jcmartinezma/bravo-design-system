@@ -84,10 +84,10 @@ Example:
 
 ## Related docs
 
-- [Button (example)](../components/button)
-- [Writing guidelines](../vision/writing-guidelines)
-- [Voice and tone](../vision/voice-and-tone)
-- [Spacing](../foundations/spacing)
+- [Button](../../src/components/Button/spec.md)
+- [Writing guidelines](../vision/writing-guidelines.md)
+- [Voice and tone](../vision/voice-and-tone.md)
+- [Tokens](../../tokens/)
 
 ## Open questions
 

@@ -2,7 +2,7 @@
 title: Design Principles
 status: draft
 owner: community
-update: January 1, 2026
+update: November 30, 2026
 ---
 
 # Design Principles
@@ -37,7 +37,7 @@ Show only what users need for the current task. Advanced options and secondary d
 
 Reuse existing components and patterns before inventing new ones. Familiarity reduces cognitive load.
 
-**Do:** Check `docs/patterns/` and `docs/components/` before designing something new.
+**Do:** Check `docs/guidelines/` and `src/components/` before designing something new.
 
 **Don't:** Create a one-off button style for a single screen.
 
@@ -69,4 +69,4 @@ Documentation is written so humans and AI agents can find authoritative answers 
 
 - [Agentic workflow](agentic-workflow)
 - [Voice and tone](voice-and-tone)
-- [Foundations](../foundations/accessibility)
+- [Tokens](../../tokens/)

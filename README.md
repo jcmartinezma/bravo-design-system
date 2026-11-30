@@ -1,25 +1,33 @@
+![Bravo](public/screenshot.png)
+
 # Bravo Design System
 **v0.2.0**
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Starter pack](https://img.shields.io/badge/starter--pack-green.svg)](docs/README.md)
+[![Storybook](https://img.shields.io/badge/Storybook-online-ff4785.svg)](https://bravo.jcmartinez.net/)
 
 A **free, public starter pack** for teams building design systems with AI agents.
 
-You get structure, agent rules, sample tokens, and Storybook so you can extend with your brand without wading through exhaustive content.
+You get structure, agent rules, sample tokens, React components, and Storybook so you can extend with your brand without wading through exhaustive content.
 
-![Captura de pantalla del sistema Bravo](public/screenshot.png)
+## Live resources
+
+| Resource | Link |
+|----------|------|
+| **Storybook** | [bravo.jcmartinez.net](https://bravo.jcmartinez.net/) |
+| **Figma** | [Bravo Demo](https://www.figma.com/design/ArGL69PcOZxU1vSAjdXz5b/Bravo-Demo?node-id=295-1715&t=MAIL4gZ3haEPzlTA-1) |
 
 ## Quick start
 
 1. **Clone** this repository (or use it as a GitHub template).
 2. Replace example values in **[tokens/](tokens/)** with your brand.
 3. Customize **[docs/vision/](docs/vision/)** with your brand principles, voice, and writing rules.
-4. Copy **[docs/components/_template/](docs/components/_template/)** to add new components or ask your agent to generate new ones.
+4. Extend **[src/components/](src/components/)** (see Button and Badge) or ask your agent to generate new ones.
 5. AI agents: start at **[AGENTS.md](AGENTS.md)**.
-6. Optional — run Storybook locally to browse foundations and components.
+6. Optional — browse [Storybook online](https://bravo.jcmartinez.net/) or run it locally.
 
-### Storybook
+### Storybook (local)
 
 ```sh
 npm install
@@ -32,6 +40,56 @@ Rebuild CSS from tokens when you change JSON under `tokens/`:
 npm run tokens:build
 ```
 
+## Install as a dependency
+
+Use the package from GitHub in another React project:
+
+```sh
+npm install github:jcmartinezma/bravo-design-system
+```
+
+Or pin a branch / tag / commit:
+
+```sh
+npm install github:jcmartinezma/bravo-design-system#main
+```
+
+### Styles
+
+Import tokens (and optionally fonts and dark theme) once in your app entry:
+
+```ts
+import 'bravo-design-system/styles/tokens.css';
+import 'bravo-design-system/styles/fonts.css';
+// optional dark theme overrides
+import 'bravo-design-system/styles/tokens.dark.css';
+```
+
+### Components
+
+```tsx
+import { Button, Badge } from 'bravo-design-system/components';
+
+export function Example() {
+  return (
+    <>
+      <Button label="Continue" appearance="primary" />
+      <Badge label="New" tone="info" />
+    </>
+  );
+}
+```
+
+Component CSS ships with each component import. Your bundler must resolve CSS side-effect imports (Vite, Webpack, and most React toolchains do by default).
+
+### Icons and fonts
+
+```ts
+import { Search, ChevronDown } from 'bravo-design-system/icons';
+```
+
+Font files are available under `bravo-design-system/fonts/*` when you need them outside `fonts.css`.
+
 ## Who this is for
 
 - **Design system leads** setting up a new system from scratch.
@@ -40,11 +98,11 @@ npm run tokens:build
 
 ## What you get
 
-- DTCG Tokens, Vision and Patterns docs
-- Templates for components and patterns
-- Agent rules and Skills
+- DTCG tokens, vision docs, and pattern guidelines
+- React components (Button, Badge) with co-located specs
+- Templates for guidelines and agent skills
 - Governance rules
-- Storybook for foundations and component previews
+- Storybook for foundations and component previews ([online](https://bravo.jcmartinez.net/) or local)
 
 ## What "agentic" means
 
@@ -55,7 +113,6 @@ The repo is structured so agents can:
 - Write and update files to fill gaps.
 - Log unresolved issues to [decisions-backlog.md](docs/governance/decisions-backlog.md) instead of inventing conflicting rules.
 
-
 ## Repository map
 
 | Path | Purpose |
@@ -63,20 +120,16 @@ The repo is structured so agents can:
 | [AGENTS.md](AGENTS.md) | Agent onboarding and read order (design system usage) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |
 | [docs/vision/](docs/vision/) | Principles, voice, tone, agent workflow |
-| [docs/foundations/](docs/foundations/) | Foundation guidelines (markdown) |
-| [tokens/](tokens/) | Example token values (DTCG JSON) |
-| [docs/components/](docs/components/) | Component specs (includes [button example](docs/components/button/spec.md)) |
-| [docs/patterns/](docs/patterns/) | Pattern specs (includes [empty state example](docs/patterns/example-empty-state.md)) |
+| [docs/guidelines/](docs/guidelines/) | Pattern / guideline templates (includes [empty state example](docs/guidelines/example-empty-state.md)) |
 | [docs/governance/](docs/governance/) | Contribution model, versioning (for *your* system), quality bar, [decisions backlog](docs/governance/decisions-backlog.md) |
+| [tokens/](tokens/) | Example token values (DTCG JSON) |
+| [src/components/](src/components/) | React components + specs ([Button](src/components/Button/spec.md), [Badge](src/components/Badge/spec.md)) |
+| [src/styles/](src/styles/) | Generated token CSS and fonts stylesheet |
+| [src/icons/](src/icons/) | Icon components |
+| [src/stories/](src/stories/) | Storybook foundation stories |
 | [.cursor/rules/](.cursor/rules/) | Cursor agent rules for extending the design system |
 | [.cursor/skills/](.cursor/skills/) | Cursor agent skills |
 | [.storybook/](.storybook/) | Storybook config |
-| [src/](src/) | Stories and generated token CSS |
-
-## Future enhancements
-- Improved collaboration and contribution workflow via Figma plugin.
-- Support for React components.
-- More basic components.
 
 ## License
 
