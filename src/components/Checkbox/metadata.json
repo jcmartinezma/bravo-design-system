@@ -1,0 +1,15 @@
+{
+  "identification": {
+    "name": "Checkbox",
+    "nodeId": "450:64",
+    "componentKey": "deec37c28bbeb40aab806922fab51377defaacf5",
+    "assetId": "SymbolId:deec37c28bbeb40aab806922fab51377defaacf5",
+    "libraryKey": "lk-local",
+    "fileKey": "ArGL69PcOZxU1vSAjdXz5b"
+  },
+  "metadata": {
+    "description": "Bravo Checkbox. Value × State. 20×20 box with optional label. Source: src/components/Checkbox/spec.md",
+    "path": "Checkbox",
+    "page": "Checkbox"
+  }
+}

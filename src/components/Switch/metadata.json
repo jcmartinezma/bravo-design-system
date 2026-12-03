@@ -1,0 +1,15 @@
+{
+  "identification": {
+    "name": "Switch",
+    "nodeId": "472:67",
+    "componentKey": "a0b89637ef823de7d831ed861788f22d7d91899c",
+    "assetId": "SymbolId:a0b89637ef823de7d831ed861788f22d7d91899c",
+    "libraryKey": "lk-local",
+    "fileKey": "ArGL69PcOZxU1vSAjdXz5b"
+  },
+  "metadata": {
+    "description": "Bravo Switch. Value Off/On × State. Immediate on/off setting. Source: src/components/Switch/spec.md",
+    "path": "Switch",
+    "page": "Switch"
+  }
+}

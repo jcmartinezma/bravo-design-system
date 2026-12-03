@@ -8,24 +8,27 @@ The design system includes a collection of tokens ready to use or customize.
 
 ```
 tokens/
-├── core/                 # Layer 1 — raw values (hex, px, ms, font stacks)
+├── core/                 # Layer 1 — raw values (hex, px, ms, font names)
 │   ├── color.core.json
 │   ├── spacing.core.json
 │   ├── typography.core.json
 │   ├── motion.core.json
 │   ├── radius.core.json
 │   ├── shadow.core.json
-│   └── border.core.json
+│   ├── border.core.json
+│   └── blur.core.json
 ├── semantic/             # Layer 2 — UI roles referencing core
 │   ├── color.semantic.json
 │   ├── spacing.semantic.json
 │   ├── typography.semantic.json
 │   ├── motion.semantic.json
-│   └── radius.semantic.json
+│   ├── radius.semantic.json
+│   ├── border.semantic.json
+│   └── blur.semantic.json
 ├── composite/            # Layer 2.5 — multi-property DTCG composites
 │   ├── typography.composite.json
 │   ├── shadow.composite.json
-│   ├── motion.composite.json
+│   ├── transition.composite.json
 │   ├── border.composite.json
 │   └── gradient.composite.json
 └── theme/                # Layer 2b — per-mode semantic overrides
@@ -39,7 +42,7 @@ All token files use [DTCG](https://www.designtokens.org/tr/2025.10/format/) JSON
 
 - `$schema`, `$value`, `$type`, `$description`
 - Semantic and composite tokens reference other tokens with <code>{'{group.token.step}'}</code> (e.g. <code>{'{color.gray.100}'}</code>)
-- Default interactive state uses <code>$root</code> when sibling states exist
+- Color roles name each step in the path (`idle`, `hover`, `default`, `subtle`). Use <code>$root</code> only when a group has both a value and nested states
 - **Composite** types (`typography`, `shadow`, `transition`, `border`, `gradient`) group several sub-values that are applied together
 
 ## Layer rules
@@ -76,7 +79,7 @@ All token files use [DTCG](https://www.designtokens.org/tr/2025.10/format/) JSON
     <tr>
       <td><strong>Component</strong> (future)</td>
       <td>
-        <code>button.bg</code> → <code>{'{color.bg.action.intense}'}</code>
+        <code>button.bg</code> → <code>{'{color.bg.action.base.idle.default}'}</code>
       </td>
       <td>Raw values</td>
     </tr>
@@ -140,12 +143,12 @@ source: [
   </thead>
   <tbody>
     <tr>
-      <td>Color</td>
-      <td><a href="?path=/docs/foundations-color--docs">Color</a></td>
+      <td>Accessibility</td>
+      <td><a href="?path=/docs/foundations-accessibility--docs">Accessibility</a></td>
     </tr>
     <tr>
-      <td>Spacing</td>
-      <td><a href="?path=/docs/foundations-spacing--docs">Spacing</a></td>
+      <td>Color</td>
+      <td><a href="?path=/docs/foundations-color--docs">Color</a></td>
     </tr>
     <tr>
       <td>Typography</td>
@@ -156,12 +159,16 @@ source: [
       <td><a href="?path=/docs/foundations-iconography--docs">Iconography</a></td>
     </tr>
     <tr>
-      <td>Effects</td>
-      <td><a href="?path=/docs/foundations-effects--docs">Effects</a></td>
+      <td>Spacing</td>
+      <td><a href="?path=/docs/foundations-spacing--docs">Spacing</a></td>
     </tr>
     <tr>
       <td>Motion</td>
       <td><a href="?path=/docs/foundations-motion--docs">Motion</a></td>
+    </tr>
+    <tr>
+      <td>Effects</td>
+      <td><a href="?path=/docs/foundations-effects--docs">Effects</a></td>
     </tr>
   </tbody>
 </table>

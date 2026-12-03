@@ -3,8 +3,8 @@ import type { ButtonHTMLAttributes } from 'react';
 import { buttonIcons, type ButtonIconName } from '../../icons';
 import './button.css';
 
-export type ButtonAppearance = 'primary' | 'secondary' | 'ghost' | 'danger';
-export type ButtonSize = 'small' | 'medium' | 'large';
+export type ButtonAppearance = 'primary' | 'ghost' | 'danger';
+export type ButtonSize = 'small' | 'medium';
 export type { ButtonIconName };
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {

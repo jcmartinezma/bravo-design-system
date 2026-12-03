@@ -45,6 +45,9 @@ Single reusable UI elements. Specs are co-located with React code under [`src/co
 |-----|---------|
 | [Button](../src/components/Button/spec.md) | Multi-variant button with Figma mapping |
 | [Badge](../src/components/Badge/spec.md) | Status / category label |
+| [Text input](../src/components/TextInput/spec.md) | Labelled single-line field with helper / error |
+| [Checkbox](../src/components/Checkbox/spec.md) | Binary or mixed selection with optional label |
+| [Switch](../src/components/Switch/spec.md) | Immediate on/off setting with optional label |
 
 **Component vs guideline:** a **component** is one element (Button, Badge). A **guideline** (pattern) combines components to solve a user scenario (empty state, form layout).
 

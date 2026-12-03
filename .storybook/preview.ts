@@ -26,7 +26,22 @@ const preview: Preview = {
     layout: 'centered',
     options: {
       storySort: {
-        order: ['Welcome', 'Foundations', 'Components', '*'],
+        order: [
+          'Welcome',
+          'Foundations',
+          [
+            'Tokens',
+            'Accessibility',
+            'Color',
+            'Typography',
+            'Iconography',
+            'Spacing',
+            'Motion',
+            'Effects',
+          ],
+          'Components',
+          '*',
+        ],
       },
     },
   },
@@ -52,7 +67,7 @@ const preview: Preview = {
       const theme = (globals.theme as string) || 'light';
       document.documentElement.setAttribute('data-theme', theme);
       document.body.style.background = 'var(--color-bg-surface-canvas)';
-      document.body.style.color = 'var(--color-text-neutral)';
+      document.body.style.color = 'var(--color-text-neutral-base-idle-default)';
       return Story();
     },
   ],

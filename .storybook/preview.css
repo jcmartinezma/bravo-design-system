@@ -7,7 +7,7 @@
 .sb-show-main,
 .sbdocs-wrapper {
   font-family: var(--text-face-base, 'Asap', sans-serif);
-  color: var(--color-text-neutral, #252b36);
+  color: var(--color-text-neutral-base-idle-default, #252b36);
   background: var(--color-bg-surface-canvas, #ffffff);
 }
 
@@ -19,18 +19,18 @@
 .sbdocs h1:first-of-type {
   font-family: var(--text-face-display, 'Domine', serif);
   font-weight: 700;
-  color: var(--color-text-neutral-strong, #13162c);
+  color: var(--color-text-neutral-base-idle-strong, #13162c);
   letter-spacing: -0.02em;
 }
 
 .sbdocs h2,
 .sbdocs h3 {
   font-family: var(--text-face-base, 'Asap', sans-serif);
-  color: var(--color-text-neutral, #252b36);
+  color: var(--color-text-neutral-base-idle-default, #252b36);
 }
 
 .sbdocs a {
-  color: var(--color-text-action-strong, #1a1f2e);
+  color: var(--color-text-action-base-idle-default, #1a1f2e);
 }
 
 .sbdocs code {
@@ -38,8 +38,8 @@
   font-size: 0.9em;
   padding: 0.1em 0.35em;
   border-radius: 4px;
-  background: var(--color-bg-neutral, #e8ecf1);
-  color: var(--color-text-neutral, #252b36);
+  background: var(--color-bg-neutral-base-idle-subtle, #e8ecf1);
+  color: var(--color-text-neutral-base-idle-default, #252b36);
 }
 
 .sbdocs table {
@@ -53,17 +53,17 @@
   padding: 0.5rem 0.75rem;
   text-align: left;
   vertical-align: top;
-  border: 1px solid var(--color-border-neutral, #d1d7e0);
+  border: 1px solid var(--color-border-neutral-base-idle-default, #d1d7e0);
 }
 
 .sbdocs th {
   font-weight: 600;
-  background: var(--color-bg-neutral, #e8ecf1);
-  color: var(--color-text-neutral, #252b36);
+  background: var(--color-bg-neutral-base-idle-subtle, #e8ecf1);
+  color: var(--color-text-neutral-base-idle-default, #252b36);
 }
 
 .sbdocs hr {
   border: none;
-  border-top: 1px solid var(--color-border-neutral, #d1d7e0);
+  border-top: 1px solid var(--color-border-neutral-base-idle-default, #d1d7e0);
   margin: 1.5rem 0;
 }

@@ -14,10 +14,6 @@ const meta = {
       control: 'select',
       options: ['neutral', 'info', 'success', 'warning', 'danger'],
     },
-    appearance: {
-      control: 'select',
-      options: ['subtle', 'solid'],
-    },
     size: {
       control: 'select',
       options: ['small', 'medium'],
@@ -26,7 +22,6 @@ const meta = {
   args: {
     label: 'In progress',
     tone: 'neutral',
-    appearance: 'subtle',
     size: 'medium',
   },
 } satisfies Meta<typeof Badge>;
@@ -64,14 +59,6 @@ export const Danger: Story = {
   },
 };
 
-export const Solid: Story = {
-  args: {
-    appearance: 'solid',
-    tone: 'info',
-    label: 'Beta',
-  },
-};
-
 export const Small: Story = {
   args: {
     size: 'small',
@@ -82,21 +69,12 @@ export const Small: Story = {
 
 export const AllTones: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-sm)' }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-xs)' }}>
-        <Badge {...args} appearance="subtle" tone="neutral" label="Neutral" />
-        <Badge {...args} appearance="subtle" tone="info" label="Info" />
-        <Badge {...args} appearance="subtle" tone="success" label="Success" />
-        <Badge {...args} appearance="subtle" tone="warning" label="Warning" />
-        <Badge {...args} appearance="subtle" tone="danger" label="Danger" />
-      </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-xs)' }}>
-        <Badge {...args} appearance="solid" tone="neutral" label="Neutral" />
-        <Badge {...args} appearance="solid" tone="info" label="Info" />
-        <Badge {...args} appearance="solid" tone="success" label="Success" />
-        <Badge {...args} appearance="solid" tone="warning" label="Warning" />
-        <Badge {...args} appearance="solid" tone="danger" label="Danger" />
-      </div>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-xs)', alignItems: 'center' }}>
+      <Badge {...args} tone="neutral" label="Neutral" />
+      <Badge {...args} tone="info" label="Info" />
+      <Badge {...args} tone="success" label="Success" />
+      <Badge {...args} tone="warning" label="Warning" />
+      <Badge {...args} tone="danger" label="Danger" />
     </div>
   ),
 };

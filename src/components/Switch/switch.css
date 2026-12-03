@@ -1,0 +1,131 @@
+.ds-switch {
+  --ds-switch-track-bg: var(--color-bg-input-base-idle-default);
+  --ds-switch-track-bg-hover: var(--color-bg-input-base-hover-default);
+  --ds-switch-track-border: var(--color-border-input-base-idle-default);
+  --ds-switch-track-border-hover: var(--color-border-input-base-hover-default);
+  --ds-switch-thumb: var(--color-bg-input-base-idle-strong);
+  --ds-switch-label: var(--color-text-surface-default);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  box-sizing: border-box;
+  margin: 0;
+  cursor: pointer;
+}
+
+.ds-switch__control {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 1.25rem;
+}
+
+.ds-switch__input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.ds-switch__track {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 1.25rem;
+  padding-inline: var(--spacing-2xs);
+  border: var(--border-width-sm) solid var(--ds-switch-track-border);
+  border-radius: var(--radius-md);
+  background-color: var(--ds-switch-track-bg);
+  pointer-events: none;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.ds-switch__thumb {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--ds-switch-thumb);
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.ds-switch__input:hover:not(:disabled) + .ds-switch__track {
+  background-color: var(--ds-switch-track-bg-hover);
+  border-color: var(--ds-switch-track-border-hover);
+}
+
+.ds-switch__input:focus {
+  outline: none;
+}
+
+.ds-switch__input:focus-visible + .ds-switch__track {
+  box-shadow:
+    0 0 0 1px var(--color-bg-surface-canvas),
+    0 0 0 3px var(--color-outline);
+}
+
+.ds-switch__input:checked + .ds-switch__track {
+  --ds-switch-track-bg: var(--color-bg-action-base-idle-default);
+  --ds-switch-track-bg-hover: var(--color-bg-action-base-hover-default);
+  --ds-switch-track-border: var(--color-border-action-base-idle-default);
+  --ds-switch-track-border-hover: var(--color-border-action-base-hover-default);
+  --ds-switch-thumb: var(--color-bg-input-base-idle-subtle);
+  justify-content: flex-end;
+  background-color: var(--ds-switch-track-bg);
+  border-color: var(--ds-switch-track-border);
+}
+
+.ds-switch__input:disabled + .ds-switch__track {
+  background-color: var(--color-bg-input-base-disabled-default);
+  border-color: var(--color-border-input-base-disabled-default);
+}
+
+.ds-switch__input:disabled + .ds-switch__track .ds-switch__thumb {
+  background-color: var(--color-bg-input-base-idle-subtle);
+}
+
+.ds-switch__input:checked:disabled + .ds-switch__track {
+  background-color: var(--color-bg-neutral-base-disabled-default);
+  border-color: var(--color-border-neutral-base-disabled-default);
+}
+
+.ds-switch__input:checked:disabled + .ds-switch__track .ds-switch__thumb {
+  background-color: var(--color-bg-input-base-disabled-default);
+}
+
+.ds-switch__label {
+  color: var(--ds-switch-label);
+  font-family: var(--text-face-base);
+  font-size: var(--text-size-md);
+  font-weight: var(--text-weight-normal);
+  line-height: var(--text-leading-md);
+  letter-spacing: var(--text-letter-spacing-sm);
+  user-select: none;
+}
+
+.ds-switch:has(.ds-switch__input:disabled) {
+  cursor: not-allowed;
+}
+
+.ds-switch:has(.ds-switch__input:disabled) .ds-switch__label {
+  color: var(--color-text-neutral-base-disabled-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-switch__track,
+  .ds-switch__thumb {
+    transition: none;
+  }
+}

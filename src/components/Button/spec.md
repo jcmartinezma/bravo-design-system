@@ -2,7 +2,7 @@
 title: Button
 status: draft
 owner: community
-update: November 17, 2026
+update: December 3, 2026
 ---
 
 <!-- Metadata Area -->
@@ -26,7 +26,7 @@ Buttons are the primary way users commit to an action. Prefer one clear primary 
 
 | Part | Description |
 |------|-------------|
-| Container | Hit target; holds padding, background, border, and radius |
+| Container | Hit target; holds padding, background, and radius (no border stroke) |
 | Label | Visible text that names the action (required unless loading or icon-only) |
 | Leading icon (optional) | Icon before the label; decorative or reinforces the action |
 | Trailing icon (optional) | Icon after the label (e.g. chevron for “open”) |
@@ -39,45 +39,44 @@ Buttons are the primary way users commit to an action. Prefer one clear primary 
 | Variant | Use |
 |---------|-----|
 | Primary | The single most important action on the screen |
-| Secondary | Alternative or cancel-style actions next to primary |
 | Ghost | Low-emphasis actions in toolbars or dense UI (no fill by default) |
 | Danger | Destructive actions (delete, remove) — pair with a confirmation pattern when irreversible |
 
 ### Size
 
-| Size | Use |
-|------|-----|
-| Small | Compact toolbars, tables, dense forms |
-| Medium | Default for most product UI |
+| Size | Height | Use |
+|------|--------|-----|
+| Small | `spacing.lg` (32) | Compact toolbars, tables, dense forms |
+| Medium | 40 | Default for most product UI |
 
-Do not invent ad-hoc sizes. Stick to these three so Figma variants and code props stay in sync.
+Do not invent ad-hoc sizes. Stick to these two so Figma variants and code props stay in sync.
 
 ## States
 
 | State | Behavior |
 |-------|----------|
-| Default | Resting appearance; interactive |
-| Hover | Stronger surface or border feedback; pointer cursor |
+| Idle (Default) | Resting appearance; interactive |
+| Hover | Stronger surface feedback; pointer cursor |
 | Active (pressed) | Brief pressed appearance while the pointer is down |
-| Focus | Visible focus ring using `color.outline.focus` (keyboard / `:focus-visible`) |
-| Disabled | Non-interactive; muted fill, border, and label |
+| Focus | Double ring: 1px `color.bg.surface.canvas` + 3px `color.outline` |
+| Disabled | Non-interactive; appearance-specific muted fill and label |
 | Loading | Shows spinner, keeps accessible name, sets `aria-busy`, blocks activation |
 
-Hover and focus are **interaction** states. In Figma they are usually shown with Interactive Components or a documentation row — they are not every combination in the published variant matrix (see [Figma mapping](#figma-mapping)).
+Hover and focus are **interaction** states. In Figma they appear in the published variant matrix as `State=Hover` / `State=Focus` / `State=Active` / `State=Disabled` alongside Idle.
 
 ## Content
 
 Follow [writing-guidelines](../vision/writing-guidelines).
 
 - **Label:** Verb + object when helpful — “Create project”, not “Submit”
-- **Length:** Aim for 1–3 words; avoid wrapping on medium/large sizes
+- **Length:** Aim for 1–3 words; avoid wrapping
 - **Danger:** Name the object when possible — “Delete project”, not “Delete”
 - **Loading:** Keep the same accessible name as the resting label (e.g. still “Save changes”) so screen readers do not hear a mystery control
 - **Icon-only:** Always provide an accessible name via `label` / `aria-label` (e.g. “Go back”). Icons alone are not enough.
 
 Example:
 
-> [← Back] ← Secondary, medium, leading icon  
+> [← Back] ← Ghost, medium, leading icon  
 > [Continue →] ← Primary, medium, trailing icon  
 > [→] ← Primary, icon-only, accessible name “Go forward”
 
@@ -99,25 +98,21 @@ Use **semantic** token names (and composites) — never hardcode hex or px in sp
 
 | Role | Token names |
 |------|-------------|
-| Primary fill | `color.bg.action.intense`, hover `color.bg.action.intense.hover`, active `color.bg.action.intense.active` |
-| Secondary fill | `color.bg.neutral`, hover/active `color.bg.neutral.hover` / `color.bg.neutral.active` |
-| Ghost hover fill | `color.bg.action.subtle.hover` |
-| Danger fill | `color.bg.action.error.intense` (+ hover/active intense states) |
-| Label on primary | `color.text.on-action.intense` |
-| Label on danger | `color.text.on-action.error.intense` |
-| Label on secondary | `color.text.neutral` (hover `color.text.neutral.hover`) |
-| Label on ghost | `color.text.action` (hover `color.text.action.hover`) |
-| Border (secondary) | `color.border.neutral` (hover `color.border.neutral.hover`) |
-| Focus ring | `color.outline.focus`, width `border.width.md`, offset `spacing.2xs` |
-| Disabled label | `color.text.action.disabled` |
-| Disabled fill / border | `color.bg.action.disabled`, `color.border.action.disabled` |
-| Padding (horizontal) | `spacing.sm` (small/medium), `spacing.md` (large) |
-| Gap (icon ↔ label) | `spacing.xs` |
+| Primary fill | `color.bg.action.base.idle.default`, hover `color.bg.action.base.hover.default`, active `color.bg.action.base.active.default`, disabled `color.bg.action.base.disabled.default` |
+| Ghost hover / active fill | `color.bg.action.base.hover.subtle`, `color.bg.action.base.active.subtle` (idle/disabled: transparent) |
+| Danger fill | `color.bg.action.error.idle.default`, hover / active / disabled counterparts |
+| Label on primary | `color.text.action.base.idle.inverse` (hover/active inverse; disabled inverse) |
+| Label on ghost | `color.text.action.base.idle.default` (hover/active default; disabled default) |
+| Label on danger | `color.text.action.error.idle.default` (hover/active/disabled counterparts) |
+| Focus ring | 1px `color.bg.surface.canvas` + 3px `color.outline` |
+| Padding | Small: `spacing.2xs` × `spacing.xs`; Medium: `spacing.xs` all sides |
+| Gap (icon ↔ label) | `spacing.2xs` |
 | Corner radius | `radius.md` |
-| Label typography | `text.size.xs` + `text.weight.medium` + `text.face.base` (large: `text.size.sm`) |
-| Hover / press motion | `transition.fast` (`motion.speed.fast` + `motion.easing.in-out`) |
+| Label typography | `text.size.sm` + `text.weight.semibold` + `text.face.base` + `text.leading.sm` (`typo.label`) |
+| Icon size | Small 16px, Medium 20px |
+| Hover / press motion | `transition.fast` |
 
-**Figma Variables:** bind fills, strokes, padding, gap, and radius to the **Semantic** collection (aliases into **Core**). Do not paste raw Core hex into the component. Values: [`tokens/`](../../../tokens/).
+**Figma Variables:** bind fills, padding, gap, and radius to the **Semantic** collection (aliases into **Core**). Do not paste raw Core hex into the component. Values: [`tokens/`](../../../tokens/).
 
 ## Figma mapping
 
@@ -140,9 +135,12 @@ Swap the leading/trailing instance manually when a different icon is needed — 
 Use comma-separated property pairs Figma expects, for example:
 
 ```text
-Appearance=Primary, Size=Medium, State=Default
+Appearance=Primary, Size=Medium, State=Idle
 Appearance=Danger, Size=Small, State=Disabled
+Appearance=Ghost, Size=Medium, State=Focus
 ```
+
+Published matrix: **Appearance** × **Size** × **State** = Primary | Ghost | Danger × Small | Medium × Idle | Hover | Active | Focus | Disabled (30 variants).
 
 ## Related components
 

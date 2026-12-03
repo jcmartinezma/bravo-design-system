@@ -6,8 +6,9 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 Guidelines for elevation (shadows) and color washes (gradients). These are **composite** tokens — multi-property recipes that reference core and semantic values.
 
-- **Shadows** — depth and elevation for surfaces (cards, menus, modals).
+- **Shadows** — depth and elevation for surfaces (cards, menus, modals). `shadow.focus` is the focus ring.
 - **Gradients** — soft washes for heroes, banners, and overlays.
+- **Blur** — backdrop strength in `tokens/semantic/blur.semantic.json` (`blur.none` … `blur.xl`).
 
 Values live in:
 
@@ -30,6 +31,10 @@ Values live in:
     <tr>
       <td>Gradients</td>
       <td><code>tokens/composite/gradient.composite.json</code></td>
+    </tr>
+    <tr>
+      <td>Blur roles</td>
+      <td><code>tokens/semantic/blur.semantic.json</code></td>
     </tr>
   </tbody>
 </table>

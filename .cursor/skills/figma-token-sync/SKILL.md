@@ -34,7 +34,7 @@ Do not skip a file because Figma has no matching picker. Every JSON below is in 
 
 | File | JSON groups | Figma names | Type |
 |------|-------------|-------------|------|
-| `tokens/core/color.core.json` | `color.{gray,blue,teal,green,amber,red,violet}.{100–1000}`, `color.alpha.{100–500}`, `color.white`, `color.black`, `color.transparent` | `color/gray/100`, `color/alpha/100`, `color/white`, … | COLOR |
+| `tokens/core/color.core.json` | `color.{gray,indigo,blue,teal,green,amber,red,violet}.{50–950}`, `color.alpha.{100–500}`, `color.white`, `color.black`, `color.transparent` | `color/gray/100`, `color/indigo/500`, `color/alpha/100`, `color/white`, … | COLOR |
 | `tokens/core/spacing.core.json` | `spacing.{100–2000}` | `spacing/100` … `spacing/2000` | FLOAT (px) |
 | `tokens/core/radius.core.json` | `radius.{100–500}` | `radius/100` … `radius/500` (`500` = 9999) | FLOAT (px) |
 | `tokens/core/border.core.json` | `border-width.{100,200}`, `border-style.{solid,dashed}` | `border-width/100`, `border-width/200`, `border-style/solid`, `border-style/dashed` | FLOAT / STRING |

@@ -1,0 +1,15 @@
+{
+  "identification": {
+    "name": "Text input",
+    "nodeId": "450:3",
+    "componentKey": "6b5eb3141b28ecb005303d0e20c47c43be55f6ca",
+    "assetId": "SymbolId:6b5eb3141b28ecb005303d0e20c47c43be55f6ca",
+    "libraryKey": "lk-local",
+    "fileKey": "ArGL69PcOZxU1vSAjdXz5b"
+  },
+  "metadata": {
+    "description": "Bravo Text input. Label, field and optional helper or error text. Size × State. Source: src/components/TextInput/spec.md",
+    "path": "Text input",
+    "page": "Text input"
+  }
+}

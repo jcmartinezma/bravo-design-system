@@ -18,11 +18,11 @@ const meta = {
   argTypes: {
     appearance: {
       control: 'select',
-      options: ['primary', 'secondary', 'ghost', 'danger'],
+      options: ['primary', 'ghost', 'danger'],
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large'],
+      options: ['small', 'medium'],
     },
     leadingIcon: {
       control: 'select',
@@ -53,13 +53,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {};
 
-export const Secondary: Story = {
-  args: {
-    appearance: 'secondary',
-    label: 'Cancel',
-  },
-};
-
 export const Ghost: Story = {
   args: {
     appearance: 'ghost',
@@ -78,7 +71,7 @@ export const WithLeadingIcon: Story = {
   args: {
     label: 'Back',
     leadingIcon: 'arrow-left',
-    appearance: 'secondary',
+    appearance: 'ghost',
   },
 };
 
@@ -106,12 +99,12 @@ export const IconOnly: Story = {
   },
 };
 
-export const IconOnlySecondary: Story = {
+export const IconOnlyGhost: Story = {
   args: {
     label: 'Go back',
     iconOnly: true,
     leadingIcon: 'arrow-left',
-    appearance: 'secondary',
+    appearance: 'ghost',
   },
 };
 
@@ -119,14 +112,7 @@ export const Small: Story = {
   args: {
     size: 'small',
     label: 'Compact',
-  },
-};
-
-export const Large: Story = {
-  args: {
-    size: 'large',
-    label: 'Continue',
-    trailingIcon: 'arrow-right',
+    leadingIcon: 'arrow-left',
   },
 };
 
@@ -151,7 +137,7 @@ export const FocusRing: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Use keyboard focus to see the token-backed focus ring (`color.outline.focus`).',
+        story: 'Use keyboard focus to see the token-backed focus ring (`color.outline`).',
       },
     },
   },
@@ -179,18 +165,10 @@ export const AllAppearances: Story = {
         onClick={args.onClick}
       />
       <Button
-        appearance="secondary"
-        size={args.size}
-        label="Secondary"
-        leadingIcon="arrow-left"
-        disabled={args.disabled}
-        loading={args.loading}
-        onClick={args.onClick}
-      />
-      <Button
         appearance="ghost"
         size={args.size}
         label="Ghost"
+        leadingIcon="arrow-left"
         disabled={args.disabled}
         loading={args.loading}
         onClick={args.onClick}

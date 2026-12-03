@@ -41,8 +41,10 @@ export const bravoThemeLight = create({
 
   buttonBg: '#E8ECF1',
   buttonBorder: '#D1D7E0',
+  // Selected segment keeps dark `textColor` (Storybook does not use textInverseColor here).
+  // Use a light selected fill so active True/False stays AA-readable.
   booleanBg: '#E8ECF1',
-  booleanSelectedBg: '#2563EB',
+  booleanSelectedBg: '#FFFFFF',
 });
 
 export const bravoThemeDark = create({
@@ -73,8 +75,9 @@ export const bravoThemeDark = create({
 
   buttonBg: '#343E4C',
   buttonBorder: '#475363',
+  // Same constraint as light: selected label uses `textColor` (light), not inverse.
   booleanBg: '#343E4C',
-  booleanSelectedBg: '#2669B7',
+  booleanSelectedBg: '#141920',
 });
 
 /** @deprecated Prefer bravoThemeLight / bravoThemeDark */

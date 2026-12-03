@@ -1,5 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 
+import { TypeSpecimen } from './TypeSpecimen';
+
 <Meta title="Foundations/Typography" />
 
 # Typography
@@ -8,40 +10,58 @@ Guidelines for type scale, font families, and readable text. Example tokens illu
 
 ## Text styles
 
-Use a named text style instead of combining size and weight by hand. Core tokens hold raw values; semantic tokens name size/weight/leading roles; **text styles** (composites) package those into usable recipes for UI and agents.
+Use a named text style instead of combining size and weight by hand. Core tokens hold raw values; semantic tokens name size, weight, and leading roles; **text styles** (composites) package those into recipes for UI and agents.
+
+<TypeSpecimen />
 
 <table>
   <thead>
     <tr>
       <th>Token</th>
+      <th>CSS</th>
       <th>Typical use</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>typo.heading.1</code> … <code>6</code></td>
-      <td>Document hierarchy</td>
+      <td><code>typo.heading.1</code> … <code>4</code></td>
+      <td><code>--typo-heading-1</code> … <code>4</code></td>
+      <td>Page, section, subsection, and minor headings</td>
     </tr>
     <tr>
       <td><code>typo.body</code></td>
-      <td>Paragraphs, descriptions</td>
+      <td><code>--typo-body</code></td>
+      <td>Paragraphs and descriptions</td>
+    </tr>
+    <tr>
+      <td><code>typo.body-small</code></td>
+      <td><code>--typo-body-small</code></td>
+      <td>Tables, forms, cards, and menus</td>
     </tr>
     <tr>
       <td><code>typo.label</code></td>
+      <td><code>--typo-label</code></td>
       <td>Form labels, buttons, navigation</td>
     </tr>
     <tr>
       <td><code>typo.caption</code></td>
+      <td><code>--typo-caption</code></td>
       <td>Captions and fine print</td>
     </tr>
     <tr>
+      <td><code>typo.overline</code></td>
+      <td><code>--typo-overline</code></td>
+      <td>Small labels above a title</td>
+    </tr>
+    <tr>
       <td><code>typo.code</code></td>
-      <td>Inline code / monospace</td>
+      <td><code>--typo-code</code></td>
+      <td>Inline code and monospace</td>
     </tr>
   </tbody>
 </table>
 
-Defined in `tokens/composite/typography.composite.json`.
+Apply a style with the CSS `font` shorthand, for example <code>font: var(--typo-overline)</code>. Defined in `tokens/composite/typography.composite.json`.
 
 ## Semantic building blocks
 
@@ -64,7 +84,7 @@ Pieces that text styles reference — use these only when defining or extending 
     <tr>
       <td>Size</td>
       <td>
-        <code>text.size.xs</code> … <code>text.size.4xl</code>
+        <code>text.size.xs</code> … <code>text.size.3xl</code>
       </td>
     </tr>
     <tr>
@@ -77,7 +97,7 @@ Pieces that text styles reference — use these only when defining or extending 
     <tr>
       <td>Leading</td>
       <td>
-        <code>text.leading.xs</code> … <code>text.leading.4xl</code>
+        <code>text.leading.xs</code> … <code>text.leading.3xl</code>
       </td>
     </tr>
     <tr>
@@ -104,33 +124,32 @@ File: `tokens/semantic/typography.semantic.json`.
     <tr>
       <td>Families</td>
       <td>
-        <code>font.families.sans</code>, <code>font.families.serif</code>,{' '}
-        <code>font.families.monospace</code>
+        <code>font.family.font-1</code> (Domine), <code>font.family.font-2</code> (Asap),{' '}
+        <code>font.family.font-3</code> (IBM Plex Mono)
       </td>
     </tr>
     <tr>
       <td>Sizes</td>
       <td>
-        <code>font.size.100</code>, <code>font.size.200</code>, <code>font.size.300</code>
+        <code>font.size.100</code> … <code>font.size.700</code>
       </td>
     </tr>
     <tr>
       <td>Weights</td>
       <td>
-        <code>font.weights.400</code>, <code>font.weights.600</code>
+        <code>font.weight.01</code> … <code>font.weight.08</code> (200–900)
       </td>
     </tr>
     <tr>
       <td>Line heights</td>
       <td>
-        <code>font.line-height.100</code>, <code>font.line-height.200</code>
+        <code>font.height.100</code> … <code>font.height.700</code>
       </td>
     </tr>
     <tr>
       <td>Letter spacing</td>
       <td>
-        <code>font.letter-spacings.0</code>, <code>font.letter-spacings.200</code>,{' '}
-        <code>font.letter-spacings.300</code>
+        <code>font.spacing.100</code> … <code>font.spacing.700</code>
       </td>
     </tr>
   </tbody>

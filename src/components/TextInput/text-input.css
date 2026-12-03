@@ -1,0 +1,149 @@
+.ds-text-input {
+  --ds-text-input-field-height: var(--spacing-lg);
+  --ds-text-input-icon-size: 1rem;
+  --ds-text-input-bg: var(--color-bg-input-base-idle-default);
+  --ds-text-input-bg-hover: var(--color-bg-input-base-hover-default);
+  --ds-text-input-border: var(--color-border-input-base-idle-default);
+  --ds-text-input-border-hover: var(--color-border-input-base-hover-default);
+  --ds-text-input-border-focus: var(--color-border-input-base-focus-default);
+  --ds-text-input-color: var(--color-text-input-base-idle-default);
+  --ds-text-input-placeholder: var(--color-text-input-base-idle-subtle);
+  --ds-text-input-icon: var(--color-icon-input-base-idle-subtle);
+  --ds-text-input-label: var(--color-text-input-base-idle-default);
+  --ds-text-input-helper: var(--color-text-input-base-idle-subtle);
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-2xs);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 20rem;
+}
+
+.ds-text-input__label {
+  margin: 0;
+  color: var(--ds-text-input-label);
+  font-family: var(--text-face-base);
+  font-size: var(--text-size-sm);
+  font-weight: var(--text-weight-semibold);
+  line-height: var(--text-leading-sm);
+  letter-spacing: var(--text-letter-spacing-sm);
+}
+
+.ds-text-input__field {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  box-sizing: border-box;
+  height: var(--ds-text-input-field-height);
+  min-height: var(--ds-text-input-field-height);
+  padding-left: var(--spacing-xs);
+  padding-right: var(--spacing-sm);
+  border: var(--border-width-sm) solid var(--ds-text-input-border);
+  border-radius: var(--radius-md);
+  background-color: var(--ds-text-input-bg);
+  color: var(--ds-text-input-color);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.ds-text-input__field:hover:not(:has(:disabled)) {
+  background-color: var(--ds-text-input-bg-hover);
+  border-color: var(--ds-text-input-border-hover);
+}
+
+.ds-text-input__field:focus-within {
+  border-color: var(--ds-text-input-border-focus);
+  border-width: var(--border-width-md);
+  /* Keep height stable when focus border thickens */
+  padding-left: calc(var(--spacing-xs) - (var(--border-width-md) - var(--border-width-sm)));
+  padding-right: calc(var(--spacing-sm) - (var(--border-width-md) - var(--border-width-sm)));
+}
+
+.ds-text-input__control {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--text-face-base);
+  font-size: var(--text-size-sm);
+  font-weight: var(--text-weight-normal);
+  line-height: var(--text-leading-sm);
+  letter-spacing: var(--text-letter-spacing-sm);
+  outline: none;
+}
+
+.ds-text-input__control::placeholder {
+  color: var(--ds-text-input-placeholder);
+  opacity: 1;
+}
+
+.ds-text-input__icon {
+  display: block;
+  width: var(--ds-text-input-icon-size);
+  height: var(--ds-text-input-icon-size);
+  flex-shrink: 0;
+  color: var(--ds-text-input-icon);
+}
+
+.ds-text-input__helper {
+  margin: 0;
+  color: var(--ds-text-input-helper);
+  font-family: var(--text-face-base);
+  font-size: var(--text-size-xs);
+  font-weight: var(--text-weight-medium);
+  line-height: var(--text-leading-xs);
+  letter-spacing: var(--text-letter-spacing-sm);
+}
+
+.ds-text-input--small {
+  --ds-text-input-field-height: var(--spacing-lg);
+  --ds-text-input-icon-size: 1rem;
+}
+
+.ds-text-input--medium {
+  --ds-text-input-field-height: 2.5rem;
+  --ds-text-input-icon-size: 1.25rem;
+}
+
+.ds-text-input--error {
+  --ds-text-input-border: var(--color-border-input-error-idle-default);
+  --ds-text-input-border-hover: var(--color-border-input-error-hover-default);
+  --ds-text-input-border-focus: var(--color-border-input-error-focus-default);
+  --ds-text-input-helper: var(--color-text-feedback-error-idle-default);
+}
+
+.ds-text-input--error .ds-text-input__field:focus-within {
+  border-color: var(--ds-text-input-border-focus);
+}
+
+.ds-text-input--disabled {
+  --ds-text-input-bg: var(--color-bg-input-base-disabled-default);
+  --ds-text-input-bg-hover: var(--color-bg-input-base-disabled-default);
+  --ds-text-input-border: var(--color-border-input-base-disabled-default);
+  --ds-text-input-border-hover: var(--color-border-input-base-disabled-default);
+  --ds-text-input-color: var(--color-text-input-base-disabled-default);
+  --ds-text-input-placeholder: var(--color-text-input-base-disabled-default);
+  --ds-text-input-icon: var(--color-icon-input-base-disabled-default);
+  --ds-text-input-label: var(--color-text-input-base-disabled-default);
+  --ds-text-input-helper: var(--color-text-input-base-disabled-default);
+}
+
+.ds-text-input--disabled .ds-text-input__field {
+  cursor: not-allowed;
+}
+
+.ds-text-input--disabled .ds-text-input__control {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-text-input__field {
+    transition: none;
+  }
+}

@@ -23,7 +23,7 @@ const titleStyle: CSSProperties = {
   fontFamily: 'var(--text-face-base, Asap, sans-serif)',
   fontSize: 'var(--text-size-sm, 0.875rem)',
   fontWeight: 600,
-  color: 'var(--color-text-neutral-strong, #252B36)',
+  color: 'var(--color-text-neutral-base-idle-strong, #282b3c)',
   textTransform: 'capitalize',
 };
 
@@ -45,7 +45,7 @@ const swatchStyle: CSSProperties = {
   width: '100%',
   aspectRatio: '1',
   borderRadius: 'var(--radius-md, 6px)',
-  border: '1px solid var(--color-border-neutral, #E8ECF1)',
+  border: '1px solid var(--color-border-neutral-base-idle-default, #E8ECF1)',
   boxSizing: 'border-box',
 };
 
@@ -60,7 +60,7 @@ const metaStyle: CSSProperties = {
 const labelStyle: CSSProperties = {
   fontFamily: 'var(--text-face-mono, "IBM Plex Mono", monospace)',
   fontSize: 'var(--text-size-xs, 0.75rem)',
-  color: 'var(--color-text-neutral-subtle, #8793A3)',
+  color: 'var(--color-text-neutral-base-idle-subtle, #5c6578)',
   textAlign: 'center',
   wordBreak: 'break-all',
   background: 'transparent',

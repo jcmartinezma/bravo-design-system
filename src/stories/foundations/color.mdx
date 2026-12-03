@@ -44,9 +44,9 @@ Primitive ramps from `color.core.json`. Each swatch shows the token name (for ex
 
 ## Semantic colors
 
-Semantic colors follow:
+Semantic colors follow the path used in Figma and in the JSON:
 
-<pre>{`color-{element}-{hierarchy}-{state}`}</pre>
+<pre>{`color.{channel}.{intent}.{tone}.{state}.{emphasis}`}</pre>
 
 <table>
   <thead>
@@ -57,30 +57,42 @@ Semantic colors follow:
   </thead>
   <tbody>
     <tr>
-      <td><strong>Element</strong></td>
+      <td><strong>Channel</strong></td>
       <td>
-        <code>bg</code>, <code>surface</code>, <code>text</code>, <code>border</code>,{' '}
-        <code>icon</code>, <code>shadow</code>
+        <code>bg</code>, <code>text</code>, <code>icon</code>, <code>border</code>, <code>outline</code>
       </td>
     </tr>
     <tr>
-      <td><strong>Hierarchy</strong></td>
+      <td><strong>Intent</strong></td>
       <td>
-        <code>primary</code>, <code>secondary</code>, <code>tertiary</code>, <code>accent</code>,{' '}
-        <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>
+        <code>action</code>, <code>neutral</code>, <code>feedback</code>, <code>input</code>,{' '}
+        <code>surface</code>, <code>data</code>, <code>accent</code>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Tone</strong></td>
+      <td>
+        <code>base</code>, or a hue such as <code>error</code>, <code>info</code>, <code>success</code>,{' '}
+        <code>warning</code>
       </td>
     </tr>
     <tr>
       <td><strong>State</strong></td>
       <td>
-        default (no suffix / <code>$root</code>), <code>hover</code>, <code>active</code>,{' '}
-        <code>disabled</code>, <code>inverse</code>
+        <code>idle</code>, <code>hover</code>, <code>active</code>, <code>selected</code>,{' '}
+        <code>focus</code>, <code>disabled</code>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Emphasis</strong></td>
+      <td>
+        <code>default</code>, <code>subtle</code>, <code>strong</code>, <code>inverse</code>
       </td>
     </tr>
   </tbody>
 </table>
 
-UI roles live in `color.semantic.json` and alias core tokens.
+Example: <code>color.bg.action.base.idle.default</code>. UI roles live in `color.semantic.json` and alias core tokens.
 
 ## Light and dark
 

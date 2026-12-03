@@ -2,12 +2,12 @@
 title: Badge
 status: draft
 owner: community
-update: November 17, 2026
+update: December 3, 2026
 ---
 
 ## Purpose
 
-Badges (pills) label status, category, or metadata in a compact form. They are not interactive controls.
+Badges label status, category, or metadata in a compact form. They are not interactive controls.
 
 **Use when:**
 
@@ -18,13 +18,13 @@ Badges (pills) label status, category, or metadata in a compact form. They are n
 
 - The control starts an action — use a Button
 - The content is a long sentence — use body text or a banner
-- The user must toggle a value — use a chip or filter control
+- The user must toggle or filter a value — use a chip
 
 ## Anatomy
 
 | Part | Description |
 |------|-------------|
-| Container | Pill-shaped surface with padding and radius |
+| Container | Compact surface with padding, radius, and optional tone border |
 | Label | Short status or category text (required) |
 
 ## Variants
@@ -39,23 +39,16 @@ Badges (pills) label status, category, or metadata in a compact form. They are n
 | Warning | Caution that needs attention |
 | Danger | Error, failure, or destructive context |
 
-### Appearance
-
-| Appearance | Use |
-|------------|-----|
-| Subtle | Default in dense UI; lower visual weight |
-| Solid | Higher emphasis when the status must stand out |
-
 ### Size
 
-| Size | Use |
-|------|-----|
-| Small | Tables and dense lists |
-| Medium | Default next to titles and summaries |
+| Size | Height | Use |
+|------|--------|-----|
+| Small | 20 | Tables and dense lists |
+| Medium | 24 | Default next to titles and summaries |
 
 ## States
 
-Badges are non-interactive. There is no hover, focus, disabled, or loading state. Color comes from **tone × appearance** only.
+Badges are non-interactive. There is no hover, focus, disabled, or loading state. Color comes from **tone** only.
 
 ## Content
 
@@ -65,7 +58,7 @@ Badges are non-interactive. There is no hover, focus, disabled, or loading state
 
 ## Accessibility
 
-- Badge text must meet WCAG 2.1 AA contrast against its fill for every tone × appearance
+- Badge text must meet WCAG 2.1 AA contrast against its fill for every tone
 - Do not rely on color alone — the label carries the meaning
 - If the badge is the only status indicator for a control, ensure surrounding copy or `aria` on the parent conveys the same meaning
 - Not focusable; do not put click handlers on the badge
@@ -74,22 +67,25 @@ Badges are non-interactive. There is no hover, focus, disabled, or loading state
 
 | Role | Token names |
 |------|-------------|
-| Neutral subtle fill / label / border | `color.bg.neutral.subtle`, `color.text.neutral`, `color.border.neutral.subtle` |
-| Neutral solid fill / label | `color.bg.neutral.intense`, `color.text.on-neutral.intense` |
-| Info / success / warning / danger solid fill | `color.bg.feedback.info.intense` / `success` / `warning` / `error` |
-| Semantic subtle labels | `color.text.feedback.info` / `success` / `warning` / `error` |
-| Feedback subtle borders | `color.border.feedback.*.subtle` |
-| Padding | `spacing.2xs` / `spacing.xs` |
-| Corner radius | `radius.rounded` |
-| Typography | `text.size.xs` + `text.weight.medium` + `text.face.base` |
+| Neutral fill / label | `color.bg.feedback.base.idle.default`, `color.text.feedback.base.idle.default` (no border) |
+| Info fill / label / border | `color.bg.feedback.info.idle.default`, `color.text.feedback.info.idle.default`, `color.border.feedback.info.idle.default` |
+| Success fill / label / border | `color.bg.feedback.success.idle.default`, `color.text.feedback.success.idle.default`, `color.border.feedback.success.idle.default` |
+| Warning fill / label / border | `color.bg.feedback.warning.idle.default`, `color.text.feedback.warning.idle.default`, `color.border.feedback.warning.idle.default` |
+| Danger fill / label / border | `color.bg.feedback.error.idle.default`, `color.text.feedback.error.idle.default`, `color.border.feedback.error.idle.default` |
+| Padding | Small `spacing.2xs`, Medium `spacing.xs` (horizontal only) |
+| Corner radius | `radius.sm` |
+| Typography | `text.size.sm` + `text.weight.semibold` + `text.face.base` + `text.leading.sm` (`typo.label`) |
+| Border width | `border.width.sm` |
 
 ## Figma mapping
+
+Published matrix: **Tone** × **Size** = Neutral | Info | Success | Warning | Danger × Small | Medium (10 variants).
 
 ### Variant naming
 
 ```text
-Tone=Neutral, Appearance=Subtle, Size=Medium
-Tone=Danger, Appearance=Solid, Size=Small
+Tone=Neutral, Size=Medium
+Tone=Danger, Size=Small
 ```
 
 ### Component properties

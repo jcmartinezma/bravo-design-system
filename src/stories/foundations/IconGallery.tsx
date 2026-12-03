@@ -17,7 +17,7 @@ const cardStyle: CSSProperties = {
   width: '100%',
   aspectRatio: '1',
   padding: 'var(--spacing-md, 1rem)',
-  border: '1px solid var(--color-border-neutral, #E8ECF1)',
+  border: '1px solid var(--color-border-neutral-base-idle-default, #E8ECF1)',
   borderRadius: 'var(--radius-md, 6px)',
   background: 'transparent',
   color: 'var(--color-text-neutral-strong, #252B36)',
