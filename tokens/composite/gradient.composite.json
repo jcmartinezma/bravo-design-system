@@ -1,17 +1,17 @@
 {
   "$schema": "../../schemas/dtcg-format.schema.json",
   "gradient": {
-    "$description": "Composite color gradients (DTCG stops: color + position 0–1). CSS maps to linear-gradient (top → bottom). Tertiary no longer fades to transparent — core has no transparent token; ends on gray.50.",
+    "$description": "Composite color gradients (DTCG stops: color + position 0–1). CSS maps to linear-gradient (top → bottom).",
     "$type": "gradient",
     "primary": {
       "$description": "gradient-primary — brand accent wash (hero, banners)",
       "$value": [
         {
-          "color": "{color.blue.100}",
+          "color": "{color.indigo.300}",
           "position": 0
         },
         {
-          "color": "{color.blue.500}",
+          "color": "{color.indigo.700}",
           "position": 1
         }
       ]
@@ -30,14 +30,14 @@
       ]
     },
     "tertiary": {
-      "$description": "gradient-tertiary — soft fade (was transparent; now gray.50 until a transparent core exists)",
+      "$description": "gradient-tertiary — fade to transparent (overlays)",
       "$value": [
         {
-          "color": "{color.gray.200}",
+          "color": "{color.gray.700}",
           "position": 0
         },
         {
-          "color": "{color.gray.50}",
+          "color": "{color.gray.600}",
           "position": 1
         }
       ]

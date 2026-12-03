@@ -1,1487 +1,1211 @@
 {
   "$schema": "../../schemas/dtcg-format.schema.json",
   "color": {
-    "$description": "Semantic color roles from Figma Semantic (Light). Naming: color/{channel}/{role}/… — default on the role; states nest beside it.",
+    "$description": "Semantic color roles from Figma Semantic (Light). Paths match the collection: color/{channel}/{intent}/{tone}/{state}/{emphasis}.",
     "$type": "color",
     "bg": {
       "action": {
-        "active": {
-          "$value": "{color.gray.300}",
-          "$description": "color-bg-action-active — Interactive control roles (buttons, links, toggles). Pressed or active state."
-        },
-        "disabled": {
-          "$value": "{color.gray.100}",
-          "$description": "color-bg-action-disabled — Interactive control roles (buttons, links, toggles). Disabled state."
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.indigo.600}",
+              "$description": "color-bg-action-base-idle-default — Background · action · idle · default"
+            },
+            "subtle": {
+              "$value": "color-mix(in srgb, {color.white} 1%, transparent)",
+              "$description": "color-bg-action-base-idle-subtle — Background · action · idle · subtle · at 1% opacity"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.indigo.700}",
+              "$description": "color-bg-action-base-hover-default — Background · action · hover · default"
+            },
+            "subtle": {
+              "$value": "{color.indigo.100}",
+              "$description": "color-bg-action-base-hover-subtle — Background · action · hover · subtle"
+            }
+          },
+          "active": {
+            "default": {
+              "$value": "{color.indigo.800}",
+              "$description": "color-bg-action-base-active-default — Background · action · active · default"
+            },
+            "subtle": {
+              "$value": "{color.indigo.200}",
+              "$description": "color-bg-action-base-active-subtle — Background · action · active · subtle"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.300}",
+              "$description": "color-bg-action-base-disabled-default — Background · action · disabled · default"
+            }
+          }
         },
         "error": {
-          "active": {
-            "$value": "{color.red.300}",
-            "$description": "color-bg-action-error-active — Interactive control roles (buttons, links, toggles). Error / destructive variant. Pressed or active state."
-          },
-          "disabled": {
-            "$value": "{color.gray.100}",
-            "$description": "color-bg-action-error-disabled — Interactive control roles (buttons, links, toggles). Error / destructive variant. Disabled state."
+          "idle": {
+            "default": {
+              "$value": "{color.red.600}",
+              "$description": "color-bg-action-error-idle-default — Background · action · error · idle · default"
+            }
           },
           "hover": {
-            "$value": "{color.red.200}",
-            "$description": "color-bg-action-error-hover — Interactive control roles (buttons, links, toggles). Error / destructive variant. Hover state."
-          },
-          "intense": {
-            "active": {
-              "$value": "{color.red.800}",
-              "$description": "color-bg-action-error-intense-active — Interactive control roles (buttons, links, toggles). Error / destructive variant. Highest emphasis / solid treatment. Pressed or active state."
-            },
-            "hover": {
+            "default": {
               "$value": "{color.red.700}",
-              "$description": "color-bg-action-error-intense-hover — Interactive control roles (buttons, links, toggles). Error / destructive variant. Highest emphasis / solid treatment. Hover state."
-            },
-            "$value": "{color.red.600}",
-            "$description": "color-bg-action-error-intense — Interactive control roles (buttons, links, toggles). Error / destructive variant. Highest emphasis / solid treatment."
+              "$description": "color-bg-action-error-hover-default — Background · action · error · hover · default"
+            }
           },
-          "subtle": {
-            "active": {
+          "active": {
+            "default": {
+              "$value": "{color.red.800}",
+              "$description": "color-bg-action-error-active-default — Background · action · error · active · default"
+            }
+          },
+          "disabled": {
+            "default": {
               "$value": "{color.red.200}",
-              "$description": "color-bg-action-error-subtle-active — Interactive control roles (buttons, links, toggles). Error / destructive variant. Lower emphasis / softer treatment. Pressed or active state."
-            },
-            "hover": {
-              "$value": "{color.red.100}",
-              "$description": "color-bg-action-error-subtle-hover — Interactive control roles (buttons, links, toggles). Error / destructive variant. Lower emphasis / softer treatment. Hover state."
-            },
-            "$value": "{color.red.50}",
-            "$description": "color-bg-action-error-subtle — Interactive control roles (buttons, links, toggles). Error / destructive variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.red.100}",
-          "$description": "color-bg-action-error — Interactive control roles (buttons, links, toggles). Error / destructive variant."
-        },
-        "hover": {
-          "$value": "{color.gray.200}",
-          "$description": "color-bg-action-hover — Interactive control roles (buttons, links, toggles). Hover state."
-        },
-        "intense": {
-          "active": {
-            "$value": "{color.gray.900}",
-            "$description": "color-bg-action-intense-active — Interactive control roles (buttons, links, toggles). Highest emphasis / solid treatment. Pressed or active state."
-          },
-          "hover": {
-            "$value": "{color.gray.800}",
-            "$description": "color-bg-action-intense-hover — Interactive control roles (buttons, links, toggles). Highest emphasis / solid treatment. Hover state."
-          },
-          "$value": "{color.gray.700}",
-          "$description": "color-bg-action-intense — Interactive control roles (buttons, links, toggles). Highest emphasis / solid treatment."
-        },
-        "subtle": {
-          "active": {
-            "$value": "{color.gray.200}",
-            "$description": "color-bg-action-subtle-active — Interactive control roles (buttons, links, toggles). Lower emphasis / softer treatment. Pressed or active state."
-          },
-          "hover": {
-            "$value": "{color.gray.100}",
-            "$description": "color-bg-action-subtle-hover — Interactive control roles (buttons, links, toggles). Lower emphasis / softer treatment. Hover state."
-          },
-          "$value": "{color.gray.50}",
-          "$description": "color-bg-action-subtle — Interactive control roles (buttons, links, toggles). Lower emphasis / softer treatment."
-        },
-        "success": {
-          "active": {
-            "$value": "{color.green.300}",
-            "$description": "color-bg-action-success-active — Interactive control roles (buttons, links, toggles). Success / positive variant. Pressed or active state."
-          },
-          "disabled": {
-            "$value": "{color.gray.100}",
-            "$description": "color-bg-action-success-disabled — Interactive control roles (buttons, links, toggles). Success / positive variant. Disabled state."
-          },
-          "hover": {
-            "$value": "{color.green.200}",
-            "$description": "color-bg-action-success-hover — Interactive control roles (buttons, links, toggles). Success / positive variant. Hover state."
-          },
-          "intense": {
-            "active": {
-              "$value": "{color.green.800}",
-              "$description": "color-bg-action-success-intense-active — Interactive control roles (buttons, links, toggles). Success / positive variant. Highest emphasis / solid treatment. Pressed or active state."
-            },
-            "hover": {
-              "$value": "{color.green.700}",
-              "$description": "color-bg-action-success-intense-hover — Interactive control roles (buttons, links, toggles). Success / positive variant. Highest emphasis / solid treatment. Hover state."
-            },
-            "$value": "{color.green.600}",
-            "$description": "color-bg-action-success-intense — Interactive control roles (buttons, links, toggles). Success / positive variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "active": {
-              "$value": "{color.green.200}",
-              "$description": "color-bg-action-success-subtle-active — Interactive control roles (buttons, links, toggles). Success / positive variant. Lower emphasis / softer treatment. Pressed or active state."
-            },
-            "hover": {
-              "$value": "{color.green.100}",
-              "$description": "color-bg-action-success-subtle-hover — Interactive control roles (buttons, links, toggles). Success / positive variant. Lower emphasis / softer treatment. Hover state."
-            },
-            "$value": "{color.green.50}",
-            "$description": "color-bg-action-success-subtle — Interactive control roles (buttons, links, toggles). Success / positive variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.green.100}",
-          "$description": "color-bg-action-success — Interactive control roles (buttons, links, toggles). Success / positive variant."
-        },
-        "warning": {
-          "active": {
-            "$value": "{color.amber.300}",
-            "$description": "color-bg-action-warning-active — Interactive control roles (buttons, links, toggles). Warning / caution variant. Pressed or active state."
-          },
-          "disabled": {
-            "$value": "{color.gray.100}",
-            "$description": "color-bg-action-warning-disabled — Interactive control roles (buttons, links, toggles). Warning / caution variant. Disabled state."
-          },
-          "hover": {
-            "$value": "{color.amber.200}",
-            "$description": "color-bg-action-warning-hover — Interactive control roles (buttons, links, toggles). Warning / caution variant. Hover state."
-          },
-          "intense": {
-            "active": {
-              "$value": "{color.amber.800}",
-              "$description": "color-bg-action-warning-intense-active — Interactive control roles (buttons, links, toggles). Warning / caution variant. Highest emphasis / solid treatment. Pressed or active state."
-            },
-            "hover": {
-              "$value": "{color.amber.700}",
-              "$description": "color-bg-action-warning-intense-hover — Interactive control roles (buttons, links, toggles). Warning / caution variant. Highest emphasis / solid treatment. Hover state."
-            },
-            "$value": "{color.amber.600}",
-            "$description": "color-bg-action-warning-intense — Interactive control roles (buttons, links, toggles). Warning / caution variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "active": {
-              "$value": "{color.amber.200}",
-              "$description": "color-bg-action-warning-subtle-active — Interactive control roles (buttons, links, toggles). Warning / caution variant. Lower emphasis / softer treatment. Pressed or active state."
-            },
-            "hover": {
-              "$value": "{color.amber.100}",
-              "$description": "color-bg-action-warning-subtle-hover — Interactive control roles (buttons, links, toggles). Warning / caution variant. Lower emphasis / softer treatment. Hover state."
-            },
-            "$value": "{color.amber.50}",
-            "$description": "color-bg-action-warning-subtle — Interactive control roles (buttons, links, toggles). Warning / caution variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.amber.100}",
-          "$description": "color-bg-action-warning — Interactive control roles (buttons, links, toggles). Warning / caution variant."
-        },
-        "$value": "{color.gray.100}",
-        "$description": "color-bg-action — Interactive control roles (buttons, links, toggles)."
-      },
-      "brand": {
-        "intense": {
-          "$value": "{color.amber.700}",
-          "$description": "color-bg-brand-intense — Brand accent roles. Highest emphasis / solid treatment."
-        },
-        "subtle": {
-          "$value": "{color.amber.100}",
-          "$description": "color-bg-brand-subtle — Brand accent roles. Lower emphasis / softer treatment."
-        },
-        "$value": "{color.amber.500}",
-        "$description": "color-bg-brand — Brand accent roles."
+              "$description": "color-bg-action-error-disabled-default — Background · action · error · disabled · default"
+            }
+          }
+        }
       },
       "data": {
-        "1": {
-          "$value": "{color.blue.500}",
-          "$description": "color-bg-data-1 — Categorical data visualization series. 1."
-        },
-        "2": {
-          "$value": "{color.teal.500}",
-          "$description": "color-bg-data-2 — Categorical data visualization series. 2."
-        },
-        "3": {
-          "$value": "{color.amber.500}",
-          "$description": "color-bg-data-3 — Categorical data visualization series. 3."
-        },
-        "4": {
-          "$value": "{color.violet.500}",
-          "$description": "color-bg-data-4 — Categorical data visualization series. 4."
-        },
-        "5": {
-          "$value": "{color.green.500}",
-          "$description": "color-bg-data-5 — Categorical data visualization series. 5."
-        },
-        "6": {
-          "$value": "{color.red.500}",
-          "$description": "color-bg-data-6 — Categorical data visualization series. 6."
-        },
-        "$description": "Categorical data visualization series."
+        "base": {
+          "idle": {
+            "1": {
+              "$value": "{color.blue.500}",
+              "$description": "color-bg-data-base-idle-1 — Background · data · idle · 1"
+            },
+            "2": {
+              "$value": "{color.teal.500}",
+              "$description": "color-bg-data-base-idle-2 — Background · data · idle · 2"
+            },
+            "3": {
+              "$value": "{color.amber.500}",
+              "$description": "color-bg-data-base-idle-3 — Background · data · idle · 3"
+            },
+            "4": {
+              "$value": "{color.violet.500}",
+              "$description": "color-bg-data-base-idle-4 — Background · data · idle · 4"
+            },
+            "5": {
+              "$value": "{color.green.500}",
+              "$description": "color-bg-data-base-idle-5 — Background · data · idle · 5"
+            },
+            "6": {
+              "$value": "{color.red.500}",
+              "$description": "color-bg-data-base-idle-6 — Background · data · idle · 6"
+            }
+          }
+        }
       },
       "feedback": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "color-bg-feedback-base-idle-default — Background · feedback · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.100}",
+              "$description": "color-bg-feedback-base-idle-subtle — Background · feedback · idle · subtle"
+            }
+          }
+        },
         "error": {
-          "intense": {
-            "$value": "{color.red.600}",
-            "$description": "color-bg-feedback-error-intense — Status messaging roles (error, success, warning, info). Error / destructive variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "$value": "{color.red.50}",
-            "$description": "color-bg-feedback-error-subtle — Status messaging roles (error, success, warning, info). Error / destructive variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.red.100}",
-          "$description": "color-bg-feedback-error — Status messaging roles (error, success, warning, info). Error / destructive variant."
+          "idle": {
+            "default": {
+              "$value": "{color.red.100}",
+              "$description": "color-bg-feedback-error-idle-default — Background · feedback · error · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.red.50}",
+              "$description": "color-bg-feedback-error-idle-subtle — Background · feedback · error · idle · subtle"
+            }
+          }
         },
         "info": {
-          "intense": {
-            "$value": "{color.teal.600}",
-            "$description": "color-bg-feedback-info-intense — Status messaging roles (error, success, warning, info). Informational variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "$value": "{color.teal.50}",
-            "$description": "color-bg-feedback-info-subtle — Status messaging roles (error, success, warning, info). Informational variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.teal.100}",
-          "$description": "color-bg-feedback-info — Status messaging roles (error, success, warning, info). Informational variant."
+          "idle": {
+            "default": {
+              "$value": "{color.teal.100}",
+              "$description": "color-bg-feedback-info-idle-default — Background · feedback · info · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.teal.50}",
+              "$description": "color-bg-feedback-info-idle-subtle — Background · feedback · info · idle · subtle"
+            }
+          }
         },
         "success": {
-          "intense": {
-            "$value": "{color.green.600}",
-            "$description": "color-bg-feedback-success-intense — Status messaging roles (error, success, warning, info). Success / positive variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "$value": "{color.green.50}",
-            "$description": "color-bg-feedback-success-subtle — Status messaging roles (error, success, warning, info). Success / positive variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.green.100}",
-          "$description": "color-bg-feedback-success — Status messaging roles (error, success, warning, info). Success / positive variant."
+          "idle": {
+            "default": {
+              "$value": "{color.green.100}",
+              "$description": "color-bg-feedback-success-idle-default — Background · feedback · success · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.green.50}",
+              "$description": "color-bg-feedback-success-idle-subtle — Background · feedback · success · idle · subtle"
+            }
+          }
         },
         "warning": {
-          "intense": {
-            "$value": "{color.amber.600}",
-            "$description": "color-bg-feedback-warning-intense — Status messaging roles (error, success, warning, info). Warning / caution variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "$value": "{color.amber.50}",
-            "$description": "color-bg-feedback-warning-subtle — Status messaging roles (error, success, warning, info). Warning / caution variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.amber.100}",
-          "$description": "color-bg-feedback-warning — Status messaging roles (error, success, warning, info). Warning / caution variant."
-        },
-        "$description": "Status messaging roles (error, success, warning, info)."
-      },
-      "highlight": {
-        "subtle": {
-          "$value": "{color.amber.50}",
-          "$description": "color-bg-highlight-subtle — Highlight and emphasis washes. Lower emphasis / softer treatment."
-        },
-        "$value": "{color.amber.100}",
-        "$description": "color-bg-highlight — Highlight and emphasis washes."
+          "idle": {
+            "default": {
+              "$value": "{color.amber.100}",
+              "$description": "color-bg-feedback-warning-idle-default — Background · feedback · warning · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.amber.50}",
+              "$description": "color-bg-feedback-warning-idle-subtle — Background · feedback · warning · idle · subtle"
+            }
+          }
+        }
       },
       "input": {
-        "disabled": {
-          "$value": "{color.gray.100}",
-          "$description": "color-bg-input-disabled — Form field roles. Disabled state."
-        },
-        "hover": {
-          "$value": "{color.gray.50}",
-          "$description": "color-bg-input-hover — Form field roles. Hover state."
-        },
-        "subtle": {
-          "hover": {
-            "$value": "{color.gray.100}",
-            "$description": "color-bg-input-subtle-hover — Form field roles. Lower emphasis / softer treatment. Hover state."
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.white}",
+              "$description": "color-bg-input-base-idle-default — Background · input · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.50}",
+              "$description": "color-bg-input-base-idle-subtle — Background · input · idle · subtle"
+            },
+            "strong": {
+              "$value": "{color.gray.700}",
+              "$description": "color-bg-input-base-idle-strong — Background · input · idle · strong"
+            }
           },
-          "$value": "{color.gray.50}",
-          "$description": "color-bg-input-subtle — Form field roles. Lower emphasis / softer treatment."
-        },
-        "$value": "{color.white}",
-        "$description": "color-bg-input — Form field roles."
+          "hover": {
+            "default": {
+              "$value": "{color.gray.50}",
+              "$description": "color-bg-input-base-hover-default — Background · input · hover · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.100}",
+              "$description": "color-bg-input-base-hover-subtle — Background · input · hover · subtle"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.100}",
+              "$description": "color-bg-input-base-disabled-default — Background · input · disabled · default"
+            }
+          }
+        }
       },
       "neutral": {
-        "active": {
-          "$value": "{color.gray.400}",
-          "$description": "color-bg-neutral-active — Neutral UI chrome without brand emphasis. Pressed or active state."
-        },
-        "disabled": {
-          "$value": "{color.gray.100}",
-          "$description": "color-bg-neutral-disabled — Neutral UI chrome without brand emphasis. Disabled state."
-        },
-        "hover": {
-          "$value": "{color.gray.300}",
-          "$description": "color-bg-neutral-hover — Neutral UI chrome without brand emphasis. Hover state."
-        },
-        "intense": {
-          "active": {
-            "$value": "{color.gray.950}",
-            "$description": "color-bg-neutral-intense-active — Neutral UI chrome without brand emphasis. Highest emphasis / solid treatment. Pressed or active state."
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.white}",
+              "$description": "color-bg-neutral-base-idle-default — Background · neutral · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.100}",
+              "$description": "color-bg-neutral-base-idle-subtle — Background · neutral · idle · subtle"
+            },
+            "strong": {
+              "$value": "{color.gray.300}",
+              "$description": "color-bg-neutral-base-idle-strong — Background · neutral · idle · strong"
+            }
           },
           "hover": {
-            "$value": "{color.gray.900}",
-            "$description": "color-bg-neutral-intense-hover — Neutral UI chrome without brand emphasis. Highest emphasis / solid treatment. Hover state."
+            "default": {
+              "$value": "{color.white}",
+              "$description": "color-bg-neutral-base-hover-default — Background · neutral · hover · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.200}",
+              "$description": "color-bg-neutral-base-hover-subtle — Background · neutral · hover · subtle"
+            },
+            "strong": {
+              "$value": "{color.gray.400}",
+              "$description": "color-bg-neutral-base-hover-strong — Background · neutral · hover · strong"
+            }
           },
-          "selected": {
-            "$value": "{color.gray.700}",
-            "$description": "color-bg-neutral-intense-selected — Neutral UI chrome without brand emphasis. Highest emphasis / solid treatment. Selected state."
-          },
-          "$value": "{color.gray.800}",
-          "$description": "color-bg-neutral-intense — Neutral UI chrome without brand emphasis. Highest emphasis / solid treatment."
-        },
-        "selected": {
-          "$value": "{color.gray.100}",
-          "$description": "color-bg-neutral-selected — Neutral UI chrome without brand emphasis. Selected state."
-        },
-        "strong": {
           "active": {
-            "$value": "{color.gray.500}",
-            "$description": "color-bg-neutral-strong-active — Neutral UI chrome without brand emphasis. Higher emphasis treatment. Pressed or active state."
-          },
-          "hover": {
-            "$value": "{color.gray.400}",
-            "$description": "color-bg-neutral-strong-hover — Neutral UI chrome without brand emphasis. Higher emphasis treatment. Hover state."
-          },
-          "selected": {
-            "$value": "{color.gray.200}",
-            "$description": "color-bg-neutral-strong-selected — Neutral UI chrome without brand emphasis. Higher emphasis treatment. Selected state."
-          },
-          "$value": "{color.gray.300}",
-          "$description": "color-bg-neutral-strong — Neutral UI chrome without brand emphasis. Higher emphasis treatment."
-        },
-        "subtle": {
-          "active": {
-            "$value": "{color.gray.300}",
-            "$description": "color-bg-neutral-subtle-active — Neutral UI chrome without brand emphasis. Lower emphasis / softer treatment. Pressed or active state."
-          },
-          "hover": {
-            "$value": "{color.gray.200}",
-            "$description": "color-bg-neutral-subtle-hover — Neutral UI chrome without brand emphasis. Lower emphasis / softer treatment. Hover state."
+            "default": {
+              "$value": "{color.white}",
+              "$description": "color-bg-neutral-base-active-default — Background · neutral · active · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.300}",
+              "$description": "color-bg-neutral-base-active-subtle — Background · neutral · active · subtle"
+            },
+            "strong": {
+              "$value": "{color.gray.500}",
+              "$description": "color-bg-neutral-base-active-strong — Background · neutral · active · strong"
+            }
           },
           "selected": {
-            "$value": "{color.gray.50}",
-            "$description": "color-bg-neutral-subtle-selected — Neutral UI chrome without brand emphasis. Lower emphasis / softer treatment. Selected state."
+            "default": {
+              "$value": "{color.white}",
+              "$description": "color-bg-neutral-base-selected-default — Background · neutral · selected · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.50}",
+              "$description": "color-bg-neutral-base-selected-subtle — Background · neutral · selected · subtle"
+            },
+            "strong": {
+              "$value": "{color.gray.200}",
+              "$description": "color-bg-neutral-base-selected-strong — Background · neutral · selected · strong"
+            }
           },
-          "$value": "{color.gray.100}",
-          "$description": "color-bg-neutral-subtle — Neutral UI chrome without brand emphasis. Lower emphasis / softer treatment."
-        },
-        "$value": "{color.gray.200}",
-        "$description": "color-bg-neutral — Neutral UI chrome without brand emphasis."
+          "disabled": {
+            "default": {
+              "$value": "{color.white}",
+              "$description": "color-bg-neutral-base-disabled-default — Background · neutral · disabled · default"
+            }
+          }
+        }
       },
       "surface": {
         "canvas": {
           "$value": "{color.gray.50}",
-          "$description": "color-bg-surface-canvas — Page and container surface backgrounds. App canvas / page backdrop."
+          "$description": "color-bg-surface-canvas — Background · surface · canvas"
         },
         "overlay": {
-          "$value": "{color.white}",
-          "$description": "color-bg-surface-overlay — Page and container surface backgrounds. Modal and overlay surface."
+          "$value": "color-mix(in srgb, {color.gray.200} 70%, transparent)",
+          "$description": "color-bg-surface-overlay — Background · surface · overlay · at 70% opacity"
         },
         "raised": {
           "$value": "{color.white}",
-          "$description": "color-bg-surface-raised — Page and container surface backgrounds. Elevated surface above the canvas."
-        },
-        "sunken": {
-          "$value": "{color.gray.100}",
-          "$description": "color-bg-surface-sunken — Page and container surface backgrounds. Recessed surface below the canvas."
-        },
-        "$value": "{color.white}",
-        "$description": "color-bg-surface — Page and container surface backgrounds."
-      },
-      "$description": "Background fills for surfaces, controls, feedback, and data."
+          "$description": "color-bg-surface-raised — Background · surface · raised"
+        }
+      }
     },
     "border": {
       "action": {
-        "active": {
-          "$value": "{color.gray.900}",
-          "$description": "color-border-action-active — Interactive control roles (buttons, links, toggles). Pressed or active state."
-        },
-        "disabled": {
-          "$value": "{color.gray.200}",
-          "$description": "color-border-action-disabled — Interactive control roles (buttons, links, toggles). Disabled state."
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.indigo.700}",
+              "$description": "color-border-action-base-idle-default — Border · action · idle · default"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.indigo.800}",
+              "$description": "color-border-action-base-hover-default — Border · action · hover · default"
+            }
+          },
+          "active": {
+            "default": {
+              "$value": "{color.indigo.900}",
+              "$description": "color-border-action-base-active-default — Border · action · active · default"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "color-border-action-base-disabled-default — Border · action · disabled · default"
+            }
+          }
         },
         "error": {
+          "idle": {
+            "default": {
+              "$value": "{color.red.600}",
+              "$description": "color-border-action-error-idle-default — Border · action · error · idle · default"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.red.700}",
+              "$description": "color-border-action-error-hover-default — Border · action · error · hover · default"
+            }
+          },
           "active": {
-            "$value": "{color.red.800}",
-            "$description": "color-border-action-error-active — Interactive control roles (buttons, links, toggles). Error / destructive variant. Pressed or active state."
+            "default": {
+              "$value": "{color.red.800}",
+              "$description": "color-border-action-error-active-default — Border · action · error · active · default"
+            }
           },
           "disabled": {
-            "$value": "{color.gray.200}",
-            "$description": "color-border-action-error-disabled — Interactive control roles (buttons, links, toggles). Error / destructive variant. Disabled state."
-          },
-          "hover": {
-            "$value": "{color.red.700}",
-            "$description": "color-border-action-error-hover — Interactive control roles (buttons, links, toggles). Error / destructive variant. Hover state."
-          },
-          "$value": "{color.red.600}",
-          "$description": "color-border-action-error — Interactive control roles (buttons, links, toggles). Error / destructive variant."
-        },
-        "hover": {
-          "$value": "{color.gray.800}",
-          "$description": "color-border-action-hover — Interactive control roles (buttons, links, toggles). Hover state."
-        },
-        "intense": {
-          "active": {
-            "$value": "{color.gray.900}",
-            "$description": "color-border-action-intense-active — Interactive control roles (buttons, links, toggles). Highest emphasis / solid treatment. Pressed or active state."
-          },
-          "hover": {
-            "$value": "{color.gray.800}",
-            "$description": "color-border-action-intense-hover — Interactive control roles (buttons, links, toggles). Highest emphasis / solid treatment. Hover state."
-          },
-          "$value": "{color.gray.700}",
-          "$description": "color-border-action-intense — Interactive control roles (buttons, links, toggles). Highest emphasis / solid treatment."
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "color-border-action-error-disabled-default — Border · action · error · disabled · default"
+            }
+          }
         },
         "success": {
-          "active": {
-            "$value": "{color.green.800}",
-            "$description": "color-border-action-success-active — Interactive control roles (buttons, links, toggles). Success / positive variant. Pressed or active state."
-          },
-          "disabled": {
-            "$value": "{color.gray.200}",
-            "$description": "color-border-action-success-disabled — Interactive control roles (buttons, links, toggles). Success / positive variant. Disabled state."
+          "idle": {
+            "default": {
+              "$value": "{color.green.600}",
+              "$description": "color-border-action-success-idle-default — Border · action · success · idle · default"
+            }
           },
           "hover": {
-            "$value": "{color.green.700}",
-            "$description": "color-border-action-success-hover — Interactive control roles (buttons, links, toggles). Success / positive variant. Hover state."
+            "default": {
+              "$value": "{color.green.700}",
+              "$description": "color-border-action-success-hover-default — Border · action · success · hover · default"
+            }
           },
-          "$value": "{color.green.600}",
-          "$description": "color-border-action-success — Interactive control roles (buttons, links, toggles). Success / positive variant."
-        },
-        "$value": "{color.gray.700}",
-        "$description": "color-border-action — Interactive control roles (buttons, links, toggles)."
-      },
-      "brand": {
-        "$value": "{color.amber.700}",
-        "$description": "color-border-brand — Brand accent roles."
+          "active": {
+            "default": {
+              "$value": "{color.green.800}",
+              "$description": "color-border-action-success-active-default — Border · action · success · active · default"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "color-border-action-success-disabled-default — Border · action · success · disabled · default"
+            }
+          }
+        }
       },
       "data": {
-        "1": {
-          "$value": "{color.blue.500}",
-          "$description": "color-border-data-1 — Categorical data visualization series. 1."
-        },
-        "2": {
-          "$value": "{color.teal.500}",
-          "$description": "color-border-data-2 — Categorical data visualization series. 2."
-        },
-        "3": {
-          "$value": "{color.amber.500}",
-          "$description": "color-border-data-3 — Categorical data visualization series. 3."
-        },
-        "4": {
-          "$value": "{color.violet.500}",
-          "$description": "color-border-data-4 — Categorical data visualization series. 4."
-        },
-        "5": {
-          "$value": "{color.green.500}",
-          "$description": "color-border-data-5 — Categorical data visualization series. 5."
-        },
-        "6": {
-          "$value": "{color.red.500}",
-          "$description": "color-border-data-6 — Categorical data visualization series. 6."
-        },
-        "$description": "Categorical data visualization series."
+        "base": {
+          "idle": {
+            "1": {
+              "$value": "{color.blue.500}",
+              "$description": "color-border-data-base-idle-1 — Border · data · idle · 1"
+            },
+            "2": {
+              "$value": "{color.teal.500}",
+              "$description": "color-border-data-base-idle-2 — Border · data · idle · 2"
+            },
+            "3": {
+              "$value": "{color.amber.500}",
+              "$description": "color-border-data-base-idle-3 — Border · data · idle · 3"
+            },
+            "4": {
+              "$value": "{color.violet.500}",
+              "$description": "color-border-data-base-idle-4 — Border · data · idle · 4"
+            },
+            "5": {
+              "$value": "{color.green.500}",
+              "$description": "color-border-data-base-idle-5 — Border · data · idle · 5"
+            },
+            "6": {
+              "$value": "{color.red.500}",
+              "$description": "color-border-data-base-idle-6 — Border · data · idle · 6"
+            }
+          }
+        }
       },
       "feedback": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.300}",
+              "$description": "color-border-feedback-base-idle-default — Border · feedback · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.100}",
+              "$description": "color-border-feedback-base-idle-subtle — Border · feedback · idle · subtle"
+            }
+          }
+        },
         "error": {
-          "subtle": {
-            "$value": "{color.red.200}",
-            "$description": "color-border-feedback-error-subtle — Status messaging roles (error, success, warning, info). Error / destructive variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.red.600}",
-          "$description": "color-border-feedback-error — Status messaging roles (error, success, warning, info). Error / destructive variant."
+          "idle": {
+            "default": {
+              "$value": "{color.red.200}",
+              "$description": "color-border-feedback-error-idle-default — Border · feedback · error · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.red.100}",
+              "$description": "color-border-feedback-error-idle-subtle — Border · feedback · error · idle · subtle"
+            }
+          }
         },
         "info": {
-          "subtle": {
-            "$value": "{color.teal.200}",
-            "$description": "color-border-feedback-info-subtle — Status messaging roles (error, success, warning, info). Informational variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.teal.600}",
-          "$description": "color-border-feedback-info — Status messaging roles (error, success, warning, info). Informational variant."
+          "idle": {
+            "default": {
+              "$value": "{color.teal.200}",
+              "$description": "color-border-feedback-info-idle-default — Border · feedback · info · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.teal.100}",
+              "$description": "color-border-feedback-info-idle-subtle — Border · feedback · info · idle · subtle"
+            }
+          }
         },
         "success": {
-          "subtle": {
-            "$value": "{color.green.200}",
-            "$description": "color-border-feedback-success-subtle — Status messaging roles (error, success, warning, info). Success / positive variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.green.600}",
-          "$description": "color-border-feedback-success — Status messaging roles (error, success, warning, info). Success / positive variant."
+          "idle": {
+            "default": {
+              "$value": "{color.green.200}",
+              "$description": "color-border-feedback-success-idle-default — Border · feedback · success · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.green.100}",
+              "$description": "color-border-feedback-success-idle-subtle — Border · feedback · success · idle · subtle"
+            }
+          }
         },
         "warning": {
-          "subtle": {
-            "$value": "{color.amber.200}",
-            "$description": "color-border-feedback-warning-subtle — Status messaging roles (error, success, warning, info). Warning / caution variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.amber.600}",
-          "$description": "color-border-feedback-warning — Status messaging roles (error, success, warning, info). Warning / caution variant."
-        },
-        "$description": "Status messaging roles (error, success, warning, info)."
+          "idle": {
+            "default": {
+              "$value": "{color.amber.200}",
+              "$description": "color-border-feedback-warning-idle-default — Border · feedback · warning · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.amber.100}",
+              "$description": "color-border-feedback-warning-idle-subtle — Border · feedback · warning · idle · subtle"
+            }
+          }
+        }
       },
       "input": {
-        "disabled": {
-          "$value": "{color.gray.200}",
-          "$description": "color-border-input-disabled — Form field roles. Disabled state."
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "color-border-input-base-idle-default — Border · input · idle · default"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.gray.500}",
+              "$description": "color-border-input-base-hover-default — Border · input · hover · default"
+            }
+          },
+          "focus": {
+            "default": {
+              "$value": "{color.indigo.400}",
+              "$description": "color-border-input-base-focus-default — Border · input · focus · default"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "color-border-input-base-disabled-default — Border · input · disabled · default"
+            }
+          }
         },
         "error": {
+          "idle": {
+            "default": {
+              "$value": "{color.red.500}",
+              "$description": "color-border-input-error-idle-default — Border · input · error · idle · default"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.red.600}",
+              "$description": "color-border-input-error-hover-default — Border · input · error · hover · default"
+            },
+            "strong": {
+              "$value": "{color.red.700}",
+              "$description": "color-border-input-error-hover-strong — Border · input · error · hover · strong"
+            }
+          },
+          "focus": {
+            "default": {
+              "$value": "{color.red.600}",
+              "$description": "color-border-input-error-focus-default — Border · input · error · focus · default"
+            },
+            "strong": {
+              "$value": "{color.red.700}",
+              "$description": "color-border-input-error-focus-strong — Border · input · error · focus · strong"
+            }
+          },
           "disabled": {
-            "$value": "{color.gray.200}",
-            "$description": "color-border-input-error-disabled — Form field roles. Error / destructive variant. Disabled state."
-          },
-          "focus": {
-            "$value": "{color.red.600}",
-            "$description": "color-border-input-error-focus — Form field roles. Error / destructive variant. Focus state."
-          },
-          "hover": {
-            "$value": "{color.red.600}",
-            "$description": "color-border-input-error-hover — Form field roles. Error / destructive variant. Hover state."
-          },
-          "strong": {
-            "focus": {
-              "$value": "{color.red.700}",
-              "$description": "color-border-input-error-strong-focus — Form field roles. Error / destructive variant. Higher emphasis treatment. Focus state."
-            },
-            "hover": {
-              "$value": "{color.red.700}",
-              "$description": "color-border-input-error-strong-hover — Form field roles. Error / destructive variant. Higher emphasis treatment. Hover state."
-            },
-            "$value": "{color.red.600}",
-            "$description": "color-border-input-error-strong — Form field roles. Error / destructive variant. Higher emphasis treatment."
-          },
-          "$value": "{color.red.500}",
-          "$description": "color-border-input-error — Form field roles. Error / destructive variant."
-        },
-        "focus": {
-          "$value": "{color.amber.600}",
-          "$description": "color-border-input-focus — Form field roles. Focus state."
-        },
-        "hover": {
-          "$value": "{color.gray.600}",
-          "$description": "color-border-input-hover — Form field roles. Hover state."
-        },
-        "strong": {
-          "focus": {
-            "$value": "{color.amber.600}",
-            "$description": "color-border-input-strong-focus — Form field roles. Higher emphasis treatment. Focus state."
-          },
-          "hover": {
-            "$value": "{color.gray.800}",
-            "$description": "color-border-input-strong-hover — Form field roles. Higher emphasis treatment. Hover state."
-          },
-          "$value": "{color.gray.700}",
-          "$description": "color-border-input-strong — Form field roles. Higher emphasis treatment."
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "color-border-input-error-disabled-default — Border · input · error · disabled · default"
+            }
+          }
         },
         "success": {
-          "disabled": {
-            "$value": "{color.gray.200}",
-            "$description": "color-border-input-success-disabled — Form field roles. Success / positive variant. Disabled state."
+          "idle": {
+            "default": {
+              "$value": "{color.green.500}",
+              "$description": "color-border-input-success-idle-default — Border · input · success · idle · default"
+            },
+            "strong": {
+              "$value": "{color.green.600}",
+              "$description": "color-border-input-success-idle-strong — Border · input · success · idle · strong"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.green.600}",
+              "$description": "color-border-input-success-hover-default — Border · input · success · hover · default"
+            },
+            "strong": {
+              "$value": "{color.green.700}",
+              "$description": "color-border-input-success-hover-strong — Border · input · success · hover · strong"
+            }
           },
           "focus": {
-            "$value": "{color.green.600}",
-            "$description": "color-border-input-success-focus — Form field roles. Success / positive variant. Focus state."
-          },
-          "hover": {
-            "$value": "{color.green.600}",
-            "$description": "color-border-input-success-hover — Form field roles. Success / positive variant. Hover state."
-          },
-          "strong": {
-            "focus": {
-              "$value": "{color.green.700}",
-              "$description": "color-border-input-success-strong-focus — Form field roles. Success / positive variant. Higher emphasis treatment. Focus state."
+            "default": {
+              "$value": "{color.green.600}",
+              "$description": "color-border-input-success-focus-default — Border · input · success · focus · default"
             },
-            "hover": {
+            "strong": {
               "$value": "{color.green.700}",
-              "$description": "color-border-input-success-strong-hover — Form field roles. Success / positive variant. Higher emphasis treatment. Hover state."
-            },
-            "$value": "{color.green.600}",
-            "$description": "color-border-input-success-strong — Form field roles. Success / positive variant. Higher emphasis treatment."
+              "$description": "color-border-input-success-focus-strong — Border · input · success · focus · strong"
+            }
           },
-          "$value": "{color.green.500}",
-          "$description": "color-border-input-success — Form field roles. Success / positive variant."
-        },
-        "$value": "{color.gray.500}",
-        "$description": "color-border-input — Form field roles."
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.200}",
+              "$description": "color-border-input-success-disabled-default — Border · input · success · disabled · default"
+            }
+          }
+        }
       },
       "neutral": {
-        "disabled": {
-          "$value": "{color.gray.100}",
-          "$description": "color-border-neutral-disabled — Neutral UI chrome without brand emphasis. Disabled state."
-        },
-        "hover": {
-          "$value": "{color.gray.400}",
-          "$description": "color-border-neutral-hover — Neutral UI chrome without brand emphasis. Hover state."
-        },
-        "selected": {
-          "$value": "{color.gray.600}",
-          "$description": "color-border-neutral-selected — Neutral UI chrome without brand emphasis. Selected state."
-        },
-        "strong": {
-          "hover": {
-            "$value": "{color.gray.700}",
-            "$description": "color-border-neutral-strong-hover — Neutral UI chrome without brand emphasis. Higher emphasis treatment. Hover state."
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.300}",
+              "$description": "color-border-neutral-base-idle-default — Border · neutral · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.100}",
+              "$description": "color-border-neutral-base-idle-subtle — Border · neutral · idle · subtle"
+            },
+            "strong": {
+              "$value": "{color.gray.600}",
+              "$description": "color-border-neutral-base-idle-strong — Border · neutral · idle · strong"
+            }
           },
-          "$value": "{color.gray.600}",
-          "$description": "color-border-neutral-strong — Neutral UI chrome without brand emphasis. Higher emphasis treatment."
-        },
-        "subtle": {
           "hover": {
-            "$value": "{color.gray.300}",
-            "$description": "color-border-neutral-subtle-hover — Neutral UI chrome without brand emphasis. Lower emphasis / softer treatment. Hover state."
+            "default": {
+              "$value": "{color.gray.400}",
+              "$description": "color-border-neutral-base-hover-default — Border · neutral · hover · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.300}",
+              "$description": "color-border-neutral-base-hover-subtle — Border · neutral · hover · subtle"
+            },
+            "strong": {
+              "$value": "{color.gray.700}",
+              "$description": "color-border-neutral-base-hover-strong — Border · neutral · hover · strong"
+            }
           },
-          "$value": "{color.gray.200}",
-          "$description": "color-border-neutral-subtle — Neutral UI chrome without brand emphasis. Lower emphasis / softer treatment."
-        },
-        "$value": "{color.gray.300}",
-        "$description": "color-border-neutral — Neutral UI chrome without brand emphasis."
+          "selected": {
+            "default": {
+              "$value": "{color.indigo.500}",
+              "$description": "color-border-neutral-base-selected-default — Border · neutral · selected · default"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.100}",
+              "$description": "color-border-neutral-base-disabled-default — Border · neutral · disabled · default"
+            }
+          }
+        }
       },
       "surface": {
+        "canvas": {
+          "$value": "{color.gray.100}",
+          "$description": "color-border-surface-canvas — Border · surface · canvas"
+        },
         "raised": {
           "$value": "{color.gray.100}",
-          "$description": "color-border-surface-raised — Page and container surface backgrounds. Elevated surface above the canvas."
-        },
-        "$value": "{color.gray.200}",
-        "$description": "color-border-surface — Page and container surface backgrounds."
-      },
-      "$description": "Stroke and divider colors for surfaces, controls, and inputs."
+          "$description": "color-border-surface-raised — Border · surface · raised"
+        }
+      }
     },
     "icon": {
       "action": {
-        "active": {
-          "$value": "{color.gray.950}",
-          "$description": "color-icon-action-active — Interactive control roles (buttons, links, toggles). Pressed or active state."
-        },
-        "disabled": {
-          "$value": "{color.gray.400}",
-          "$description": "color-icon-action-disabled — Interactive control roles (buttons, links, toggles). Disabled state."
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.indigo.700}",
+              "$description": "color-icon-action-base-idle-default — Icon · action · idle · default"
+            },
+            "inverse": {
+              "$value": "{color.indigo.50}",
+              "$description": "color-icon-action-base-idle-inverse — Icon · action · idle · inverse"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.indigo.800}",
+              "$description": "color-icon-action-base-hover-default — Icon · action · hover · default"
+            },
+            "inverse": {
+              "$value": "{color.indigo.50}",
+              "$description": "color-icon-action-base-hover-inverse — Icon · action · hover · inverse"
+            }
+          },
+          "active": {
+            "default": {
+              "$value": "{color.indigo.900}",
+              "$description": "color-icon-action-base-active-default — Icon · action · active · default"
+            },
+            "inverse": {
+              "$value": "{color.indigo.50}",
+              "$description": "color-icon-action-base-active-inverse — Icon · action · active · inverse"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.500}",
+              "$description": "color-icon-action-base-disabled-default — Icon · action · disabled · default"
+            },
+            "inverse": {
+              "$value": "{color.gray.100}",
+              "$description": "color-icon-action-base-disabled-inverse — Icon · action · disabled · inverse"
+            }
+          }
         },
         "error": {
+          "idle": {
+            "default": {
+              "$value": "{color.white}",
+              "$description": "color-icon-action-error-idle-default — Icon · action · error · idle · default"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.white}",
+              "$description": "color-icon-action-error-hover-default — Icon · action · error · hover · default"
+            }
+          },
           "active": {
-            "$value": "{color.red.900}",
-            "$description": "color-icon-action-error-active — Interactive control roles (buttons, links, toggles). Error / destructive variant. Pressed or active state."
+            "default": {
+              "$value": "{color.white}",
+              "$description": "color-icon-action-error-active-default — Icon · action · error · active · default"
+            }
           },
           "disabled": {
-            "$value": "{color.gray.400}",
-            "$description": "color-icon-action-error-disabled — Interactive control roles (buttons, links, toggles). Error / destructive variant. Disabled state."
-          },
-          "hover": {
-            "$value": "{color.red.800}",
-            "$description": "color-icon-action-error-hover — Interactive control roles (buttons, links, toggles). Error / destructive variant. Hover state."
-          },
-          "strong": {
-            "active": {
-              "$value": "{color.red.950}",
-              "$description": "color-icon-action-error-strong-active — Interactive control roles (buttons, links, toggles). Error / destructive variant. Higher emphasis treatment. Pressed or active state."
-            },
-            "hover": {
-              "$value": "{color.red.900}",
-              "$description": "color-icon-action-error-strong-hover — Interactive control roles (buttons, links, toggles). Error / destructive variant. Higher emphasis treatment. Hover state."
-            },
-            "$value": "{color.red.800}",
-            "$description": "color-icon-action-error-strong — Interactive control roles (buttons, links, toggles). Error / destructive variant. Higher emphasis treatment."
-          },
-          "$value": "{color.red.700}",
-          "$description": "color-icon-action-error — Interactive control roles (buttons, links, toggles). Error / destructive variant."
-        },
-        "hover": {
-          "$value": "{color.gray.900}",
-          "$description": "color-icon-action-hover — Interactive control roles (buttons, links, toggles). Hover state."
-        },
-        "strong": {
-          "active": {
-            "$value": "{color.gray.950}",
-            "$description": "color-icon-action-strong-active — Interactive control roles (buttons, links, toggles). Higher emphasis treatment. Pressed or active state."
-          },
-          "hover": {
-            "$value": "{color.gray.950}",
-            "$description": "color-icon-action-strong-hover — Interactive control roles (buttons, links, toggles). Higher emphasis treatment. Hover state."
-          },
-          "$value": "{color.gray.900}",
-          "$description": "color-icon-action-strong — Interactive control roles (buttons, links, toggles). Higher emphasis treatment."
-        },
-        "subtle": {
-          "active": {
-            "$value": "{color.gray.900}",
-            "$description": "color-icon-action-subtle-active — Interactive control roles (buttons, links, toggles). Lower emphasis / softer treatment. Pressed or active state."
-          },
-          "hover": {
-            "$value": "{color.gray.800}",
-            "$description": "color-icon-action-subtle-hover — Interactive control roles (buttons, links, toggles). Lower emphasis / softer treatment. Hover state."
-          },
-          "$value": "{color.gray.700}",
-          "$description": "color-icon-action-subtle — Interactive control roles (buttons, links, toggles). Lower emphasis / softer treatment."
-        },
-        "success": {
-          "active": {
-            "$value": "{color.green.900}",
-            "$description": "color-icon-action-success-active — Interactive control roles (buttons, links, toggles). Success / positive variant. Pressed or active state."
-          },
-          "disabled": {
-            "$value": "{color.gray.400}",
-            "$description": "color-icon-action-success-disabled — Interactive control roles (buttons, links, toggles). Success / positive variant. Disabled state."
-          },
-          "hover": {
-            "$value": "{color.green.800}",
-            "$description": "color-icon-action-success-hover — Interactive control roles (buttons, links, toggles). Success / positive variant. Hover state."
-          },
-          "strong": {
-            "active": {
-              "$value": "{color.green.950}",
-              "$description": "color-icon-action-success-strong-active — Interactive control roles (buttons, links, toggles). Success / positive variant. Higher emphasis treatment. Pressed or active state."
-            },
-            "hover": {
-              "$value": "{color.green.900}",
-              "$description": "color-icon-action-success-strong-hover — Interactive control roles (buttons, links, toggles). Success / positive variant. Higher emphasis treatment. Hover state."
-            },
-            "$value": "{color.green.800}",
-            "$description": "color-icon-action-success-strong — Interactive control roles (buttons, links, toggles). Success / positive variant. Higher emphasis treatment."
-          },
-          "$value": "{color.green.700}",
-          "$description": "color-icon-action-success — Interactive control roles (buttons, links, toggles). Success / positive variant."
-        },
-        "$value": "{color.gray.800}",
-        "$description": "color-icon-action — Interactive control roles (buttons, links, toggles)."
-      },
-      "brand": {
-        "$value": "{color.amber.700}",
-        "$description": "color-icon-brand — Brand accent roles."
+            "default": {
+              "$value": "{color.red.50}",
+              "$description": "color-icon-action-error-disabled-default — Icon · action · error · disabled · default"
+            }
+          }
+        }
       },
       "data": {
-        "1": {
-          "$value": "{color.blue.600}",
-          "$description": "color-icon-data-1 — Categorical data visualization series. 1."
-        },
-        "2": {
-          "$value": "{color.teal.600}",
-          "$description": "color-icon-data-2 — Categorical data visualization series. 2."
-        },
-        "3": {
-          "$value": "{color.amber.600}",
-          "$description": "color-icon-data-3 — Categorical data visualization series. 3."
-        },
-        "4": {
-          "$value": "{color.violet.600}",
-          "$description": "color-icon-data-4 — Categorical data visualization series. 4."
-        },
-        "5": {
-          "$value": "{color.green.600}",
-          "$description": "color-icon-data-5 — Categorical data visualization series. 5."
-        },
-        "6": {
-          "$value": "{color.red.600}",
-          "$description": "color-icon-data-6 — Categorical data visualization series. 6."
-        },
-        "$description": "Categorical data visualization series."
+        "base": {
+          "idle": {
+            "1": {
+              "$value": "{color.blue.600}",
+              "$description": "color-icon-data-base-idle-1 — Icon · data · idle · 1"
+            },
+            "2": {
+              "$value": "{color.teal.600}",
+              "$description": "color-icon-data-base-idle-2 — Icon · data · idle · 2"
+            },
+            "3": {
+              "$value": "{color.amber.600}",
+              "$description": "color-icon-data-base-idle-3 — Icon · data · idle · 3"
+            },
+            "4": {
+              "$value": "{color.violet.600}",
+              "$description": "color-icon-data-base-idle-4 — Icon · data · idle · 4"
+            },
+            "5": {
+              "$value": "{color.green.600}",
+              "$description": "color-icon-data-base-idle-5 — Icon · data · idle · 5"
+            },
+            "6": {
+              "$value": "{color.red.600}",
+              "$description": "color-icon-data-base-idle-6 — Icon · data · idle · 6"
+            }
+          }
+        }
       },
       "feedback": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.800}",
+              "$description": "color-icon-feedback-base-idle-default — Icon · feedback · idle · default"
+            },
+            "strong": {
+              "$value": "{color.gray.950}",
+              "$description": "color-icon-feedback-base-idle-strong — Icon · feedback · idle · strong"
+            }
+          }
+        },
         "error": {
-          "strong": {
-            "$value": "{color.red.800}",
-            "$description": "color-icon-feedback-error-strong — Status messaging roles (error, success, warning, info). Error / destructive variant. Higher emphasis treatment."
-          },
-          "$value": "{color.red.700}",
-          "$description": "color-icon-feedback-error — Status messaging roles (error, success, warning, info). Error / destructive variant."
+          "idle": {
+            "default": {
+              "$value": "{color.red.700}",
+              "$description": "color-icon-feedback-error-idle-default — Icon · feedback · error · idle · default"
+            },
+            "strong": {
+              "$value": "{color.red.800}",
+              "$description": "color-icon-feedback-error-idle-strong — Icon · feedback · error · idle · strong"
+            }
+          }
         },
         "info": {
-          "strong": {
-            "$value": "{color.teal.800}",
-            "$description": "color-icon-feedback-info-strong — Status messaging roles (error, success, warning, info). Informational variant. Higher emphasis treatment."
-          },
-          "$value": "{color.teal.700}",
-          "$description": "color-icon-feedback-info — Status messaging roles (error, success, warning, info). Informational variant."
+          "idle": {
+            "default": {
+              "$value": "{color.teal.700}",
+              "$description": "color-icon-feedback-info-idle-default — Icon · feedback · info · idle · default"
+            },
+            "strong": {
+              "$value": "{color.teal.800}",
+              "$description": "color-icon-feedback-info-idle-strong — Icon · feedback · info · idle · strong"
+            }
+          }
         },
         "success": {
-          "strong": {
-            "$value": "{color.green.800}",
-            "$description": "color-icon-feedback-success-strong — Status messaging roles (error, success, warning, info). Success / positive variant. Higher emphasis treatment."
-          },
-          "$value": "{color.green.700}",
-          "$description": "color-icon-feedback-success — Status messaging roles (error, success, warning, info). Success / positive variant."
+          "idle": {
+            "default": {
+              "$value": "{color.green.700}",
+              "$description": "color-icon-feedback-success-idle-default — Icon · feedback · success · idle · default"
+            },
+            "strong": {
+              "$value": "{color.green.800}",
+              "$description": "color-icon-feedback-success-idle-strong — Icon · feedback · success · idle · strong"
+            }
+          }
         },
         "warning": {
-          "strong": {
-            "$value": "{color.amber.800}",
-            "$description": "color-icon-feedback-warning-strong — Status messaging roles (error, success, warning, info). Warning / caution variant. Higher emphasis treatment."
-          },
-          "$value": "{color.amber.700}",
-          "$description": "color-icon-feedback-warning — Status messaging roles (error, success, warning, info). Warning / caution variant."
-        },
-        "$description": "Status messaging roles (error, success, warning, info)."
-      },
-      "highlight": {
-        "$value": "{color.amber.900}",
-        "$description": "color-icon-highlight — Highlight and emphasis washes."
+          "idle": {
+            "default": {
+              "$value": "{color.amber.700}",
+              "$description": "color-icon-feedback-warning-idle-default — Icon · feedback · warning · idle · default"
+            },
+            "strong": {
+              "$value": "{color.amber.800}",
+              "$description": "color-icon-feedback-warning-idle-strong — Icon · feedback · warning · idle · strong"
+            }
+          }
+        }
       },
       "input": {
-        "disabled": {
-          "$value": "{color.gray.400}",
-          "$description": "color-icon-input-disabled — Form field roles. Disabled state."
-        },
-        "subtle": {
-          "$value": "{color.gray.600}",
-          "$description": "color-icon-input-subtle — Form field roles. Lower emphasis / softer treatment."
-        },
-        "$value": "{color.gray.900}",
-        "$description": "color-icon-input — Form field roles."
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.900}",
+              "$description": "color-icon-input-base-idle-default — Icon · input · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.600}",
+              "$description": "color-icon-input-base-idle-subtle — Icon · input · idle · subtle"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.400}",
+              "$description": "color-icon-input-base-disabled-default — Icon · input · disabled · default"
+            }
+          }
+        }
       },
       "neutral": {
-        "disabled": {
-          "$value": "{color.gray.400}",
-          "$description": "color-icon-neutral-disabled — Neutral UI chrome without brand emphasis. Disabled state."
-        },
-        "hover": {
-          "$value": "{color.gray.900}",
-          "$description": "color-icon-neutral-hover — Neutral UI chrome without brand emphasis. Hover state."
-        },
-        "selected": {
-          "$value": "{color.gray.800}",
-          "$description": "color-icon-neutral-selected — Neutral UI chrome without brand emphasis. Selected state."
-        },
-        "strong": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.800}",
+              "$description": "color-icon-neutral-base-idle-default — Icon · neutral · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.500}",
+              "$description": "color-icon-neutral-base-idle-subtle — Icon · neutral · idle · subtle"
+            },
+            "strong": {
+              "$value": "{color.gray.950}",
+              "$description": "color-icon-neutral-base-idle-strong — Icon · neutral · idle · strong"
+            }
+          },
           "hover": {
-            "$value": "{color.gray.950}",
-            "$description": "color-icon-neutral-strong-hover — Neutral UI chrome without brand emphasis. Higher emphasis treatment. Hover state."
+            "default": {
+              "$value": "{color.gray.900}",
+              "$description": "color-icon-neutral-base-hover-default — Icon · neutral · hover · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.800}",
+              "$description": "color-icon-neutral-base-hover-subtle — Icon · neutral · hover · subtle"
+            },
+            "strong": {
+              "$value": "{color.gray.950}",
+              "$description": "color-icon-neutral-base-hover-strong — Icon · neutral · hover · strong"
+            }
           },
           "selected": {
-            "$value": "{color.gray.900}",
-            "$description": "color-icon-neutral-strong-selected — Neutral UI chrome without brand emphasis. Higher emphasis treatment. Selected state."
+            "default": {
+              "$value": "{color.gray.800}",
+              "$description": "color-icon-neutral-base-selected-default — Icon · neutral · selected · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.700}",
+              "$description": "color-icon-neutral-base-selected-subtle — Icon · neutral · selected · subtle"
+            },
+            "strong": {
+              "$value": "{color.gray.900}",
+              "$description": "color-icon-neutral-base-selected-strong — Icon · neutral · selected · strong"
+            }
           },
-          "$value": "{color.gray.950}",
-          "$description": "color-icon-neutral-strong — Neutral UI chrome without brand emphasis. Higher emphasis treatment."
-        },
-        "subtle": {
-          "hover": {
-            "$value": "{color.gray.800}",
-            "$description": "color-icon-neutral-subtle-hover — Neutral UI chrome without brand emphasis. Lower emphasis / softer treatment. Hover state."
-          },
-          "selected": {
-            "$value": "{color.gray.700}",
-            "$description": "color-icon-neutral-subtle-selected — Neutral UI chrome without brand emphasis. Lower emphasis / softer treatment. Selected state."
-          },
-          "$value": "{color.gray.700}",
-          "$description": "color-icon-neutral-subtle — Neutral UI chrome without brand emphasis. Lower emphasis / softer treatment."
-        },
-        "$value": "{color.gray.800}",
-        "$description": "color-icon-neutral — Neutral UI chrome without brand emphasis."
-      },
-      "on-action": {
-        "disabled": {
-          "$value": "{color.gray.400}",
-          "$description": "color-icon-on-action-disabled — Foreground that sits on action backgrounds. Disabled state."
-        },
-        "error": {
           "disabled": {
-            "$value": "{color.gray.400}",
-            "$description": "color-icon-on-action-error-disabled — Foreground that sits on action backgrounds. Error / destructive variant. Disabled state."
-          },
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-icon-on-action-error-intense — Foreground that sits on action backgrounds. Error / destructive variant. Highest emphasis / solid treatment."
-          },
-          "$value": "{color.red.800}",
-          "$description": "color-icon-on-action-error — Foreground that sits on action backgrounds. Error / destructive variant."
-        },
-        "intense": {
-          "$value": "{color.white}",
-          "$description": "color-icon-on-action-intense — Foreground that sits on action backgrounds. Highest emphasis / solid treatment."
-        },
-        "success": {
-          "disabled": {
-            "$value": "{color.gray.400}",
-            "$description": "color-icon-on-action-success-disabled — Foreground that sits on action backgrounds. Success / positive variant. Disabled state."
-          },
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-icon-on-action-success-intense — Foreground that sits on action backgrounds. Success / positive variant. Highest emphasis / solid treatment."
-          },
-          "$value": "{color.green.800}",
-          "$description": "color-icon-on-action-success — Foreground that sits on action backgrounds. Success / positive variant."
-        },
-        "warning": {
-          "disabled": {
-            "$value": "{color.gray.400}",
-            "$description": "color-icon-on-action-warning-disabled — Foreground that sits on action backgrounds. Warning / caution variant. Disabled state."
-          },
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-icon-on-action-warning-intense — Foreground that sits on action backgrounds. Warning / caution variant. Highest emphasis / solid treatment."
-          },
-          "$value": "{color.amber.800}",
-          "$description": "color-icon-on-action-warning — Foreground that sits on action backgrounds. Warning / caution variant."
-        },
-        "$value": "{color.gray.900}",
-        "$description": "color-icon-on-action — Foreground that sits on action backgrounds."
-      },
-      "on-feedback": {
-        "error": {
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-icon-on-feedback-error-intense — Foreground that sits on feedback backgrounds. Error / destructive variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "$value": "{color.red.800}",
-            "$description": "color-icon-on-feedback-error-subtle — Foreground that sits on feedback backgrounds. Error / destructive variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.red.900}",
-          "$description": "color-icon-on-feedback-error — Foreground that sits on feedback backgrounds. Error / destructive variant."
-        },
-        "info": {
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-icon-on-feedback-info-intense — Foreground that sits on feedback backgrounds. Informational variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "$value": "{color.teal.800}",
-            "$description": "color-icon-on-feedback-info-subtle — Foreground that sits on feedback backgrounds. Informational variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.teal.900}",
-          "$description": "color-icon-on-feedback-info — Foreground that sits on feedback backgrounds. Informational variant."
-        },
-        "success": {
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-icon-on-feedback-success-intense — Foreground that sits on feedback backgrounds. Success / positive variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "$value": "{color.green.800}",
-            "$description": "color-icon-on-feedback-success-subtle — Foreground that sits on feedback backgrounds. Success / positive variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.green.900}",
-          "$description": "color-icon-on-feedback-success — Foreground that sits on feedback backgrounds. Success / positive variant."
-        },
-        "warning": {
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-icon-on-feedback-warning-intense — Foreground that sits on feedback backgrounds. Warning / caution variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "$value": "{color.amber.800}",
-            "$description": "color-icon-on-feedback-warning-subtle — Foreground that sits on feedback backgrounds. Warning / caution variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.amber.900}",
-          "$description": "color-icon-on-feedback-warning — Foreground that sits on feedback backgrounds. Warning / caution variant."
-        },
-        "$description": "Foreground that sits on feedback backgrounds."
-      },
-      "on-input": {
-        "disabled": {
-          "$value": "{color.gray.400}",
-          "$description": "color-icon-on-input-disabled — Foreground that sits on input backgrounds. Disabled state."
-        },
-        "subtle": {
-          "$value": "{color.gray.600}",
-          "$description": "color-icon-on-input-subtle — Foreground that sits on input backgrounds. Lower emphasis / softer treatment."
-        },
-        "$value": "{color.gray.900}",
-        "$description": "color-icon-on-input — Foreground that sits on input backgrounds."
-      },
-      "on-neutral": {
-        "intense": {
-          "$value": "{color.white}",
-          "$description": "color-icon-on-neutral-intense — Foreground that sits on neutral backgrounds. Highest emphasis / solid treatment."
-        },
-        "strong": {
-          "$value": "{color.gray.950}",
-          "$description": "color-icon-on-neutral-strong — Foreground that sits on neutral backgrounds. Higher emphasis treatment."
-        },
-        "subtle": {
-          "$value": "{color.gray.900}",
-          "$description": "color-icon-on-neutral-subtle — Foreground that sits on neutral backgrounds. Lower emphasis / softer treatment."
-        },
-        "$value": "{color.gray.900}",
-        "$description": "color-icon-on-neutral — Foreground that sits on neutral backgrounds."
+            "default": {
+              "$value": "{color.gray.400}",
+              "$description": "color-icon-neutral-base-disabled-default — Icon · neutral · disabled · default"
+            }
+          }
+        }
       },
       "surface": {
-        "strong": {
-          "$value": "{color.gray.950}",
-          "$description": "color-icon-surface-strong — Page and container surface backgrounds. Higher emphasis treatment."
+        "default": {
+          "$value": "{color.gray.900}",
+          "$description": "color-icon-surface-default — Icon · surface · default"
         },
         "subtle": {
           "$value": "{color.gray.600}",
-          "$description": "color-icon-surface-subtle — Page and container surface backgrounds. Lower emphasis / softer treatment."
+          "$description": "color-icon-surface-subtle — Icon · surface · subtle"
         },
-        "$value": "{color.gray.900}",
-        "$description": "color-icon-surface — Page and container surface backgrounds."
-      },
-      "$description": "Icon and glyph fills, mirroring text roles where applicable."
+        "strong": {
+          "$value": "{color.gray.950}",
+          "$description": "color-icon-surface-strong — Icon · surface · strong"
+        }
+      }
     },
     "outline": {
-      "focus": {
-        "$value": "{color.amber.600}",
-        "$description": "color-outline-focus — Focus state."
-      },
-      "$description": "Focus and emphasis outlines (not regular borders)."
+      "$value": "{color.amber.400}",
+      "$description": "color-outline — Focus outline"
     },
     "text": {
       "accent": {
         "amber": {
-          "intense": {
-            "$value": "{color.amber.950}",
-            "$description": "color-text-accent-amber-intense — Tinted accent text by hue. amber Highest emphasis / solid treatment."
-          },
-          "minimal": {
-            "$value": "{color.amber.600}",
-            "$description": "color-text-accent-amber-minimal — Tinted accent text by hue. amber Lowest emphasis treatment."
-          },
-          "strong": {
-            "$value": "{color.amber.900}",
-            "$description": "color-text-accent-amber-strong — Tinted accent text by hue. amber Higher emphasis treatment."
-          },
-          "subtle": {
-            "$value": "{color.amber.700}",
-            "$description": "color-text-accent-amber-subtle — Tinted accent text by hue. amber Lower emphasis / softer treatment."
-          },
-          "$value": "{color.amber.800}",
-          "$description": "color-text-accent-amber — Tinted accent text by hue. amber."
+          "idle": {
+            "default": {
+              "$value": "{color.amber.800}",
+              "$description": "color-text-accent-amber-idle-default — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            },
+            "subtle": {
+              "$value": "{color.amber.700}",
+              "$description": "color-text-accent-amber-idle-subtle — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            },
+            "strong": {
+              "$value": "{color.amber.900}",
+              "$description": "color-text-accent-amber-idle-strong — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            }
+          }
         },
         "blue": {
-          "intense": {
-            "$value": "{color.blue.950}",
-            "$description": "color-text-accent-blue-intense — Tinted accent text by hue. blue Highest emphasis / solid treatment."
-          },
-          "minimal": {
-            "$value": "{color.blue.600}",
-            "$description": "color-text-accent-blue-minimal — Tinted accent text by hue. blue Lowest emphasis treatment."
-          },
-          "strong": {
-            "$value": "{color.blue.900}",
-            "$description": "color-text-accent-blue-strong — Tinted accent text by hue. blue Higher emphasis treatment."
-          },
-          "subtle": {
-            "$value": "{color.blue.700}",
-            "$description": "color-text-accent-blue-subtle — Tinted accent text by hue. blue Lower emphasis / softer treatment."
-          },
-          "$value": "{color.blue.800}",
-          "$description": "color-text-accent-blue — Tinted accent text by hue. blue."
+          "idle": {
+            "default": {
+              "$value": "{color.blue.800}",
+              "$description": "color-text-accent-blue-idle-default — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            },
+            "subtle": {
+              "$value": "{color.blue.700}",
+              "$description": "color-text-accent-blue-idle-subtle — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            },
+            "strong": {
+              "$value": "{color.blue.900}",
+              "$description": "color-text-accent-blue-idle-strong — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            }
+          }
         },
         "green": {
-          "intense": {
-            "$value": "{color.green.950}",
-            "$description": "color-text-accent-green-intense — Tinted accent text by hue. green Highest emphasis / solid treatment."
-          },
-          "minimal": {
-            "$value": "{color.green.600}",
-            "$description": "color-text-accent-green-minimal — Tinted accent text by hue. green Lowest emphasis treatment."
-          },
-          "strong": {
-            "$value": "{color.green.900}",
-            "$description": "color-text-accent-green-strong — Tinted accent text by hue. green Higher emphasis treatment."
-          },
-          "subtle": {
-            "$value": "{color.green.700}",
-            "$description": "color-text-accent-green-subtle — Tinted accent text by hue. green Lower emphasis / softer treatment."
-          },
-          "$value": "{color.green.800}",
-          "$description": "color-text-accent-green — Tinted accent text by hue. green."
+          "idle": {
+            "default": {
+              "$value": "{color.green.800}",
+              "$description": "color-text-accent-green-idle-default — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            },
+            "subtle": {
+              "$value": "{color.green.700}",
+              "$description": "color-text-accent-green-idle-subtle — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            },
+            "strong": {
+              "$value": "{color.green.900}",
+              "$description": "color-text-accent-green-idle-strong — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            }
+          }
         },
         "red": {
-          "intense": {
-            "$value": "{color.red.950}",
-            "$description": "color-text-accent-red-intense — Tinted accent text by hue. red Highest emphasis / solid treatment."
-          },
-          "minimal": {
-            "$value": "{color.red.600}",
-            "$description": "color-text-accent-red-minimal — Tinted accent text by hue. red Lowest emphasis treatment."
-          },
-          "strong": {
-            "$value": "{color.red.900}",
-            "$description": "color-text-accent-red-strong — Tinted accent text by hue. red Higher emphasis treatment."
-          },
-          "subtle": {
-            "$value": "{color.red.700}",
-            "$description": "color-text-accent-red-subtle — Tinted accent text by hue. red Lower emphasis / softer treatment."
-          },
-          "$value": "{color.red.800}",
-          "$description": "color-text-accent-red — Tinted accent text by hue. red."
+          "idle": {
+            "default": {
+              "$value": "{color.red.800}",
+              "$description": "color-text-accent-red-idle-default — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            },
+            "subtle": {
+              "$value": "{color.red.700}",
+              "$description": "color-text-accent-red-idle-subtle — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            },
+            "strong": {
+              "$value": "{color.red.900}",
+              "$description": "color-text-accent-red-idle-strong — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            }
+          }
         },
         "teal": {
-          "intense": {
-            "$value": "{color.teal.950}",
-            "$description": "color-text-accent-teal-intense — Tinted accent text by hue. teal Highest emphasis / solid treatment."
-          },
-          "minimal": {
-            "$value": "{color.teal.600}",
-            "$description": "color-text-accent-teal-minimal — Tinted accent text by hue. teal Lowest emphasis treatment."
-          },
-          "strong": {
-            "$value": "{color.teal.900}",
-            "$description": "color-text-accent-teal-strong — Tinted accent text by hue. teal Higher emphasis treatment."
-          },
-          "subtle": {
-            "$value": "{color.teal.700}",
-            "$description": "color-text-accent-teal-subtle — Tinted accent text by hue. teal Lower emphasis / softer treatment."
-          },
-          "$value": "{color.teal.800}",
-          "$description": "color-text-accent-teal — Tinted accent text by hue. teal."
+          "idle": {
+            "default": {
+              "$value": "{color.teal.800}",
+              "$description": "color-text-accent-teal-idle-default — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            },
+            "subtle": {
+              "$value": "{color.teal.700}",
+              "$description": "color-text-accent-teal-idle-subtle — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            },
+            "strong": {
+              "$value": "{color.teal.900}",
+              "$description": "color-text-accent-teal-idle-strong — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            }
+          }
         },
         "violet": {
-          "intense": {
-            "$value": "{color.violet.950}",
-            "$description": "color-text-accent-violet-intense — Tinted accent text by hue. violet Highest emphasis / solid treatment."
-          },
-          "minimal": {
-            "$value": "{color.violet.600}",
-            "$description": "color-text-accent-violet-minimal — Tinted accent text by hue. violet Lowest emphasis treatment."
-          },
-          "strong": {
-            "$value": "{color.violet.900}",
-            "$description": "color-text-accent-violet-strong — Tinted accent text by hue. violet Higher emphasis treatment."
-          },
-          "subtle": {
-            "$value": "{color.violet.700}",
-            "$description": "color-text-accent-violet-subtle — Tinted accent text by hue. violet Lower emphasis / softer treatment."
-          },
-          "$value": "{color.violet.800}",
-          "$description": "color-text-accent-violet — Tinted accent text by hue. violet."
-        },
-        "$description": "Tinted accent text by hue."
+          "idle": {
+            "default": {
+              "$value": "{color.violet.800}",
+              "$description": "color-text-accent-violet-idle-default — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            },
+            "subtle": {
+              "$value": "{color.violet.700}",
+              "$description": "color-text-accent-violet-idle-subtle — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            },
+            "strong": {
+              "$value": "{color.violet.900}",
+              "$description": "color-text-accent-violet-idle-strong — Decorative coloured text on surfaces. Not for status: use feedback for meaning."
+            }
+          }
+        }
       },
       "action": {
-        "active": {
-          "$value": "{color.gray.950}",
-          "$description": "color-text-action-active — Interactive control roles (buttons, links, toggles). Pressed or active state."
-        },
-        "disabled": {
-          "$value": "{color.gray.400}",
-          "$description": "color-text-action-disabled — Interactive control roles (buttons, links, toggles). Disabled state."
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.indigo.700}",
+              "$description": "color-text-action-base-idle-default — Text · action · idle · default"
+            },
+            "inverse": {
+              "$value": "{color.white}",
+              "$description": "color-text-action-base-idle-inverse — Text · action · idle · inverse"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.indigo.800}",
+              "$description": "color-text-action-base-hover-default — Text · action · hover · default"
+            },
+            "inverse": {
+              "$value": "{color.white}",
+              "$description": "color-text-action-base-hover-inverse — Text · action · hover · inverse"
+            }
+          },
+          "active": {
+            "default": {
+              "$value": "{color.indigo.900}",
+              "$description": "color-text-action-base-active-default — Text · action · active · default"
+            },
+            "inverse": {
+              "$value": "{color.white}",
+              "$description": "color-text-action-base-active-inverse — Text · action · active · inverse"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.500}",
+              "$description": "color-text-action-base-disabled-default — Text · action · disabled · default"
+            },
+            "inverse": {
+              "$value": "{color.gray.100}",
+              "$description": "color-text-action-base-disabled-inverse — Text · action · disabled · inverse"
+            }
+          }
         },
         "error": {
+          "idle": {
+            "default": {
+              "$value": "{color.white}",
+              "$description": "color-text-action-error-idle-default — Text · action · error · idle · default"
+            }
+          },
+          "hover": {
+            "default": {
+              "$value": "{color.white}",
+              "$description": "color-text-action-error-hover-default — Text · action · error · hover · default"
+            }
+          },
           "active": {
-            "$value": "{color.red.900}",
-            "$description": "color-text-action-error-active — Interactive control roles (buttons, links, toggles). Error / destructive variant. Pressed or active state."
+            "default": {
+              "$value": "{color.white}",
+              "$description": "color-text-action-error-active-default — Text · action · error · active · default"
+            }
           },
           "disabled": {
-            "$value": "{color.gray.400}",
-            "$description": "color-text-action-error-disabled — Interactive control roles (buttons, links, toggles). Error / destructive variant. Disabled state."
-          },
-          "hover": {
-            "$value": "{color.red.800}",
-            "$description": "color-text-action-error-hover — Interactive control roles (buttons, links, toggles). Error / destructive variant. Hover state."
-          },
-          "strong": {
-            "active": {
-              "$value": "{color.red.950}",
-              "$description": "color-text-action-error-strong-active — Interactive control roles (buttons, links, toggles). Error / destructive variant. Higher emphasis treatment. Pressed or active state."
-            },
-            "hover": {
-              "$value": "{color.red.900}",
-              "$description": "color-text-action-error-strong-hover — Interactive control roles (buttons, links, toggles). Error / destructive variant. Higher emphasis treatment. Hover state."
-            },
-            "$value": "{color.red.800}",
-            "$description": "color-text-action-error-strong — Interactive control roles (buttons, links, toggles). Error / destructive variant. Higher emphasis treatment."
-          },
-          "$value": "{color.red.700}",
-          "$description": "color-text-action-error — Interactive control roles (buttons, links, toggles). Error / destructive variant."
-        },
-        "hover": {
-          "$value": "{color.gray.900}",
-          "$description": "color-text-action-hover — Interactive control roles (buttons, links, toggles). Hover state."
-        },
-        "strong": {
-          "active": {
-            "$value": "{color.gray.950}",
-            "$description": "color-text-action-strong-active — Interactive control roles (buttons, links, toggles). Higher emphasis treatment. Pressed or active state."
-          },
-          "hover": {
-            "$value": "{color.gray.950}",
-            "$description": "color-text-action-strong-hover — Interactive control roles (buttons, links, toggles). Higher emphasis treatment. Hover state."
-          },
-          "$value": "{color.gray.900}",
-          "$description": "color-text-action-strong — Interactive control roles (buttons, links, toggles). Higher emphasis treatment."
-        },
-        "subtle": {
-          "active": {
-            "$value": "{color.gray.900}",
-            "$description": "color-text-action-subtle-active — Interactive control roles (buttons, links, toggles). Lower emphasis / softer treatment. Pressed or active state."
-          },
-          "hover": {
-            "$value": "{color.gray.800}",
-            "$description": "color-text-action-subtle-hover — Interactive control roles (buttons, links, toggles). Lower emphasis / softer treatment. Hover state."
-          },
-          "$value": "{color.gray.700}",
-          "$description": "color-text-action-subtle — Interactive control roles (buttons, links, toggles). Lower emphasis / softer treatment."
-        },
-        "success": {
-          "active": {
-            "$value": "{color.green.900}",
-            "$description": "color-text-action-success-active — Interactive control roles (buttons, links, toggles). Success / positive variant. Pressed or active state."
-          },
-          "disabled": {
-            "$value": "{color.gray.400}",
-            "$description": "color-text-action-success-disabled — Interactive control roles (buttons, links, toggles). Success / positive variant. Disabled state."
-          },
-          "hover": {
-            "$value": "{color.green.800}",
-            "$description": "color-text-action-success-hover — Interactive control roles (buttons, links, toggles). Success / positive variant. Hover state."
-          },
-          "strong": {
-            "active": {
-              "$value": "{color.green.950}",
-              "$description": "color-text-action-success-strong-active — Interactive control roles (buttons, links, toggles). Success / positive variant. Higher emphasis treatment. Pressed or active state."
-            },
-            "hover": {
-              "$value": "{color.green.900}",
-              "$description": "color-text-action-success-strong-hover — Interactive control roles (buttons, links, toggles). Success / positive variant. Higher emphasis treatment. Hover state."
-            },
-            "$value": "{color.green.800}",
-            "$description": "color-text-action-success-strong — Interactive control roles (buttons, links, toggles). Success / positive variant. Higher emphasis treatment."
-          },
-          "$value": "{color.green.700}",
-          "$description": "color-text-action-success — Interactive control roles (buttons, links, toggles). Success / positive variant."
-        },
-        "$value": "{color.gray.800}",
-        "$description": "color-text-action — Interactive control roles (buttons, links, toggles)."
-      },
-      "brand": {
-        "$value": "{color.gray.500}",
-        "$description": "color-text-brand — Brand accent roles."
+            "default": {
+              "$value": "{color.red.50}",
+              "$description": "color-text-action-error-disabled-default — Text · action · error · disabled · default"
+            }
+          }
+        }
       },
       "data": {
-        "1": {
-          "$value": "{color.blue.700}",
-          "$description": "color-text-data-1 — Categorical data visualization series. 1."
-        },
-        "2": {
-          "$value": "{color.teal.700}",
-          "$description": "color-text-data-2 — Categorical data visualization series. 2."
-        },
-        "3": {
-          "$value": "{color.amber.700}",
-          "$description": "color-text-data-3 — Categorical data visualization series. 3."
-        },
-        "4": {
-          "$value": "{color.violet.700}",
-          "$description": "color-text-data-4 — Categorical data visualization series. 4."
-        },
-        "5": {
-          "$value": "{color.green.700}",
-          "$description": "color-text-data-5 — Categorical data visualization series. 5."
-        },
-        "6": {
-          "$value": "{color.red.700}",
-          "$description": "color-text-data-6 — Categorical data visualization series. 6."
-        },
-        "$description": "Categorical data visualization series."
+        "base": {
+          "idle": {
+            "1": {
+              "$value": "{color.blue.700}",
+              "$description": "color-text-data-base-idle-1 — Text · data · idle · 1"
+            },
+            "2": {
+              "$value": "{color.teal.700}",
+              "$description": "color-text-data-base-idle-2 — Text · data · idle · 2"
+            },
+            "3": {
+              "$value": "{color.amber.700}",
+              "$description": "color-text-data-base-idle-3 — Text · data · idle · 3"
+            },
+            "4": {
+              "$value": "{color.violet.700}",
+              "$description": "color-text-data-base-idle-4 — Text · data · idle · 4"
+            },
+            "5": {
+              "$value": "{color.green.700}",
+              "$description": "color-text-data-base-idle-5 — Text · data · idle · 5"
+            },
+            "6": {
+              "$value": "{color.red.700}",
+              "$description": "color-text-data-base-idle-6 — Text · data · idle · 6"
+            }
+          }
+        }
       },
       "feedback": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.800}",
+              "$description": "color-text-feedback-base-idle-default — Text · feedback · idle · default"
+            },
+            "strong": {
+              "$value": "{color.gray.950}",
+              "$description": "color-text-feedback-base-idle-strong — Text · feedback · idle · strong"
+            }
+          }
+        },
         "error": {
-          "strong": {
-            "$value": "{color.red.800}",
-            "$description": "color-text-feedback-error-strong — Status messaging roles (error, success, warning, info). Error / destructive variant. Higher emphasis treatment."
-          },
-          "$value": "{color.red.700}",
-          "$description": "color-text-feedback-error — Status messaging roles (error, success, warning, info). Error / destructive variant."
+          "idle": {
+            "default": {
+              "$value": "{color.red.700}",
+              "$description": "color-text-feedback-error-idle-default — Text · feedback · error · idle · default"
+            },
+            "strong": {
+              "$value": "{color.red.800}",
+              "$description": "color-text-feedback-error-idle-strong — Text · feedback · error · idle · strong"
+            }
+          }
         },
         "info": {
-          "strong": {
-            "$value": "{color.teal.800}",
-            "$description": "color-text-feedback-info-strong — Status messaging roles (error, success, warning, info). Informational variant. Higher emphasis treatment."
-          },
-          "$value": "{color.teal.700}",
-          "$description": "color-text-feedback-info — Status messaging roles (error, success, warning, info). Informational variant."
+          "idle": {
+            "default": {
+              "$value": "{color.teal.700}",
+              "$description": "color-text-feedback-info-idle-default — Text · feedback · info · idle · default"
+            },
+            "strong": {
+              "$value": "{color.teal.800}",
+              "$description": "color-text-feedback-info-idle-strong — Text · feedback · info · idle · strong"
+            }
+          }
         },
         "success": {
-          "strong": {
-            "$value": "{color.green.800}",
-            "$description": "color-text-feedback-success-strong — Status messaging roles (error, success, warning, info). Success / positive variant. Higher emphasis treatment."
-          },
-          "$value": "{color.green.700}",
-          "$description": "color-text-feedback-success — Status messaging roles (error, success, warning, info). Success / positive variant."
+          "idle": {
+            "default": {
+              "$value": "{color.green.700}",
+              "$description": "color-text-feedback-success-idle-default — Text · feedback · success · idle · default"
+            },
+            "strong": {
+              "$value": "{color.green.800}",
+              "$description": "color-text-feedback-success-idle-strong — Text · feedback · success · idle · strong"
+            }
+          }
         },
         "warning": {
-          "strong": {
-            "$value": "{color.amber.800}",
-            "$description": "color-text-feedback-warning-strong — Status messaging roles (error, success, warning, info). Warning / caution variant. Higher emphasis treatment."
-          },
-          "$value": "{color.amber.700}",
-          "$description": "color-text-feedback-warning — Status messaging roles (error, success, warning, info). Warning / caution variant."
-        },
-        "$description": "Status messaging roles (error, success, warning, info)."
-      },
-      "highlight": {
-        "$value": "{color.amber.900}",
-        "$description": "color-text-highlight — Highlight and emphasis washes."
+          "idle": {
+            "default": {
+              "$value": "{color.amber.700}",
+              "$description": "color-text-feedback-warning-idle-default — Text · feedback · warning · idle · default"
+            },
+            "strong": {
+              "$value": "{color.amber.800}",
+              "$description": "color-text-feedback-warning-idle-strong — Text · feedback · warning · idle · strong"
+            }
+          }
+        }
       },
       "input": {
-        "disabled": {
-          "$value": "{color.gray.400}",
-          "$description": "color-text-input-disabled — Form field roles. Disabled state."
-        },
-        "subtle": {
-          "$value": "{color.gray.700}",
-          "$description": "color-text-input-subtle — Form field roles. Lower emphasis / softer treatment."
-        },
-        "$value": "{color.gray.900}",
-        "$description": "color-text-input — Form field roles."
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.950}",
+              "$description": "color-text-input-base-idle-default — Text · input · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.600}",
+              "$description": "color-text-input-base-idle-subtle — Text · input · idle · subtle"
+            }
+          },
+          "disabled": {
+            "default": {
+              "$value": "{color.gray.400}",
+              "$description": "color-text-input-base-disabled-default — Text · input · disabled · default"
+            }
+          }
+        }
       },
       "neutral": {
-        "disabled": {
-          "$value": "{color.gray.400}",
-          "$description": "color-text-neutral-disabled — Neutral UI chrome without brand emphasis. Disabled state."
-        },
-        "hover": {
-          "$value": "{color.gray.900}",
-          "$description": "color-text-neutral-hover — Neutral UI chrome without brand emphasis. Hover state."
-        },
-        "selected": {
-          "$value": "{color.gray.800}",
-          "$description": "color-text-neutral-selected — Neutral UI chrome without brand emphasis. Selected state."
-        },
-        "strong": {
+        "base": {
+          "idle": {
+            "default": {
+              "$value": "{color.gray.800}",
+              "$description": "color-text-neutral-base-idle-default — Text · neutral · idle · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.500}",
+              "$description": "color-text-neutral-base-idle-subtle — Text · neutral · idle · subtle"
+            },
+            "strong": {
+              "$value": "{color.gray.950}",
+              "$description": "color-text-neutral-base-idle-strong — Text · neutral · idle · strong"
+            }
+          },
           "hover": {
-            "$value": "{color.gray.950}",
-            "$description": "color-text-neutral-strong-hover — Neutral UI chrome without brand emphasis. Higher emphasis treatment. Hover state."
+            "default": {
+              "$value": "{color.gray.900}",
+              "$description": "color-text-neutral-base-hover-default — Text · neutral · hover · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.800}",
+              "$description": "color-text-neutral-base-hover-subtle — Text · neutral · hover · subtle"
+            },
+            "strong": {
+              "$value": "{color.gray.950}",
+              "$description": "color-text-neutral-base-hover-strong — Text · neutral · hover · strong"
+            }
           },
           "selected": {
-            "$value": "{color.gray.900}",
-            "$description": "color-text-neutral-strong-selected — Neutral UI chrome without brand emphasis. Higher emphasis treatment. Selected state."
+            "default": {
+              "$value": "{color.gray.800}",
+              "$description": "color-text-neutral-base-selected-default — Text · neutral · selected · default"
+            },
+            "subtle": {
+              "$value": "{color.gray.700}",
+              "$description": "color-text-neutral-base-selected-subtle — Text · neutral · selected · subtle"
+            },
+            "strong": {
+              "$value": "{color.gray.900}",
+              "$description": "color-text-neutral-base-selected-strong — Text · neutral · selected · strong"
+            }
           },
-          "$value": "{color.gray.950}",
-          "$description": "color-text-neutral-strong — Neutral UI chrome without brand emphasis. Higher emphasis treatment."
-        },
-        "subtle": {
-          "hover": {
-            "$value": "{color.gray.800}",
-            "$description": "color-text-neutral-subtle-hover — Neutral UI chrome without brand emphasis. Lower emphasis / softer treatment. Hover state."
-          },
-          "selected": {
-            "$value": "{color.gray.700}",
-            "$description": "color-text-neutral-subtle-selected — Neutral UI chrome without brand emphasis. Lower emphasis / softer treatment. Selected state."
-          },
-          "$value": "{color.gray.700}",
-          "$description": "color-text-neutral-subtle — Neutral UI chrome without brand emphasis. Lower emphasis / softer treatment."
-        },
-        "$value": "{color.gray.800}",
-        "$description": "color-text-neutral — Neutral UI chrome without brand emphasis."
-      },
-      "on-action": {
-        "disabled": {
-          "$value": "{color.gray.400}",
-          "$description": "color-text-on-action-disabled — Foreground that sits on action backgrounds. Disabled state."
-        },
-        "error": {
           "disabled": {
-            "$value": "{color.gray.400}",
-            "$description": "color-text-on-action-error-disabled — Foreground that sits on action backgrounds. Error / destructive variant. Disabled state."
-          },
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-text-on-action-error-intense — Foreground that sits on action backgrounds. Error / destructive variant. Highest emphasis / solid treatment."
-          },
-          "$value": "{color.red.800}",
-          "$description": "color-text-on-action-error — Foreground that sits on action backgrounds. Error / destructive variant."
-        },
-        "intense": {
-          "$value": "{color.white}",
-          "$description": "color-text-on-action-intense — Foreground that sits on action backgrounds. Highest emphasis / solid treatment."
-        },
-        "success": {
-          "disabled": {
-            "$value": "{color.gray.400}",
-            "$description": "color-text-on-action-success-disabled — Foreground that sits on action backgrounds. Success / positive variant. Disabled state."
-          },
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-text-on-action-success-intense — Foreground that sits on action backgrounds. Success / positive variant. Highest emphasis / solid treatment."
-          },
-          "$value": "{color.green.800}",
-          "$description": "color-text-on-action-success — Foreground that sits on action backgrounds. Success / positive variant."
-        },
-        "warning": {
-          "disabled": {
-            "$value": "{color.gray.400}",
-            "$description": "color-text-on-action-warning-disabled — Foreground that sits on action backgrounds. Warning / caution variant. Disabled state."
-          },
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-text-on-action-warning-intense — Foreground that sits on action backgrounds. Warning / caution variant. Highest emphasis / solid treatment."
-          },
-          "$value": "{color.amber.800}",
-          "$description": "color-text-on-action-warning — Foreground that sits on action backgrounds. Warning / caution variant."
-        },
-        "$value": "{color.gray.900}",
-        "$description": "color-text-on-action — Foreground that sits on action backgrounds."
-      },
-      "on-feedback": {
-        "error": {
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-text-on-feedback-error-intense — Foreground that sits on feedback backgrounds. Error / destructive variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "$value": "{color.red.800}",
-            "$description": "color-text-on-feedback-error-subtle — Foreground that sits on feedback backgrounds. Error / destructive variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.red.900}",
-          "$description": "color-text-on-feedback-error — Foreground that sits on feedback backgrounds. Error / destructive variant."
-        },
-        "info": {
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-text-on-feedback-info-intense — Foreground that sits on feedback backgrounds. Informational variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "$value": "{color.teal.800}",
-            "$description": "color-text-on-feedback-info-subtle — Foreground that sits on feedback backgrounds. Informational variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.teal.900}",
-          "$description": "color-text-on-feedback-info — Foreground that sits on feedback backgrounds. Informational variant."
-        },
-        "success": {
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-text-on-feedback-success-intense — Foreground that sits on feedback backgrounds. Success / positive variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "$value": "{color.green.800}",
-            "$description": "color-text-on-feedback-success-subtle — Foreground that sits on feedback backgrounds. Success / positive variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.green.900}",
-          "$description": "color-text-on-feedback-success — Foreground that sits on feedback backgrounds. Success / positive variant."
-        },
-        "warning": {
-          "intense": {
-            "$value": "{color.white}",
-            "$description": "color-text-on-feedback-warning-intense — Foreground that sits on feedback backgrounds. Warning / caution variant. Highest emphasis / solid treatment."
-          },
-          "subtle": {
-            "$value": "{color.amber.800}",
-            "$description": "color-text-on-feedback-warning-subtle — Foreground that sits on feedback backgrounds. Warning / caution variant. Lower emphasis / softer treatment."
-          },
-          "$value": "{color.amber.900}",
-          "$description": "color-text-on-feedback-warning — Foreground that sits on feedback backgrounds. Warning / caution variant."
-        },
-        "$description": "Foreground that sits on feedback backgrounds."
-      },
-      "on-input": {
-        "disabled": {
-          "$value": "{color.gray.400}",
-          "$description": "color-text-on-input-disabled — Foreground that sits on input backgrounds. Disabled state."
-        },
-        "subtle": {
-          "$value": "{color.gray.700}",
-          "$description": "color-text-on-input-subtle — Foreground that sits on input backgrounds. Lower emphasis / softer treatment."
-        },
-        "$value": "{color.gray.900}",
-        "$description": "color-text-on-input — Foreground that sits on input backgrounds."
-      },
-      "on-neutral": {
-        "intense": {
-          "$value": "{color.white}",
-          "$description": "color-text-on-neutral-intense — Foreground that sits on neutral backgrounds. Highest emphasis / solid treatment."
-        },
-        "strong": {
-          "$value": "{color.gray.950}",
-          "$description": "color-text-on-neutral-strong — Foreground that sits on neutral backgrounds. Higher emphasis treatment."
-        },
-        "subtle": {
-          "$value": "{color.gray.900}",
-          "$description": "color-text-on-neutral-subtle — Foreground that sits on neutral backgrounds. Lower emphasis / softer treatment."
-        },
-        "$value": "{color.gray.900}",
-        "$description": "color-text-on-neutral — Foreground that sits on neutral backgrounds."
+            "default": {
+              "$value": "{color.gray.400}",
+              "$description": "color-text-neutral-base-disabled-default — Text · neutral · disabled · default"
+            }
+          }
+        }
       },
       "surface": {
-        "intense": {
-          "$value": "{color.gray.950}",
-          "$description": "color-text-surface-intense — Page and container surface backgrounds. Highest emphasis / solid treatment."
-        },
-        "minimal": {
-          "$value": "{color.gray.600}",
-          "$description": "color-text-surface-minimal — Page and container surface backgrounds. Lowest emphasis treatment."
-        },
-        "strong": {
-          "$value": "{color.gray.900}",
-          "$description": "color-text-surface-strong — Page and container surface backgrounds. Higher emphasis treatment."
+        "default": {
+          "$value": "{color.gray.800}",
+          "$description": "color-text-surface-default — Text · surface · default"
         },
         "subtle": {
-          "$value": "{color.gray.700}",
-          "$description": "color-text-surface-subtle — Page and container surface backgrounds. Lower emphasis / softer treatment."
+          "$value": "{color.gray.400}",
+          "$description": "color-text-surface-subtle — Text · surface · subtle"
         },
-        "$value": "{color.gray.800}",
-        "$description": "color-text-surface — Page and container surface backgrounds."
-      },
-      "$description": "Foreground text colors, including on-* contrast roles."
+        "strong": {
+          "$value": "{color.gray.950}",
+          "$description": "color-text-surface-strong — Text · surface · strong"
+        }
+      }
     }
   }
 }

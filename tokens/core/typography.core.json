@@ -22,18 +22,32 @@
       "100": {
         "$type": "dimension",
         "$value": {
-          "value": 12,
+          "value": 11,
           "unit": "px"
         },
         "$extensions": {
           "com.foundry.rem": {
-            "value": 0.75,
+            "value": 0.6875,
             "unit": "rem"
           }
         },
-        "$description": "12 px · step -1"
+        "$description": "11 px · step -2"
       },
       "200": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.foundry.rem": {
+            "value": 0.875,
+            "unit": "rem"
+          }
+        },
+        "$description": "14 px · step -1"
+      },
+      "300": {
         "$type": "dimension",
         "$value": {
           "value": 16,
@@ -47,79 +61,79 @@
         },
         "$description": "16 px · step 0"
       },
-      "300": {
-        "$type": "dimension",
-        "$value": {
-          "value": 21,
-          "unit": "px"
-        },
-        "$extensions": {
-          "com.foundry.rem": {
-            "value": 1.3125,
-            "unit": "rem"
-          }
-        },
-        "$description": "21 px · step 1"
-      },
       "400": {
         "$type": "dimension",
         "$value": {
-          "value": 28,
+          "value": 19,
           "unit": "px"
         },
         "$extensions": {
           "com.foundry.rem": {
-            "value": 1.75,
+            "value": 1.1875,
             "unit": "rem"
           }
         },
-        "$description": "28 px · step 2"
+        "$description": "19 px · step 1"
       },
       "500": {
         "$type": "dimension",
         "$value": {
-          "value": 38,
+          "value": 22,
           "unit": "px"
         },
         "$extensions": {
           "com.foundry.rem": {
-            "value": 2.375,
+            "value": 1.375,
             "unit": "rem"
           }
         },
-        "$description": "38 px · step 3"
+        "$description": "22 px · step 2"
       },
       "600": {
         "$type": "dimension",
         "$value": {
-          "value": 51,
+          "value": 26,
           "unit": "px"
         },
         "$extensions": {
           "com.foundry.rem": {
-            "value": 3.1875,
+            "value": 1.625,
             "unit": "rem"
           }
         },
-        "$description": "51 px · step 4"
+        "$description": "26 px · step 3"
       },
       "700": {
         "$type": "dimension",
         "$value": {
-          "value": 67,
+          "value": 31,
           "unit": "px"
         },
         "$extensions": {
           "com.foundry.rem": {
-            "value": 4.1875,
+            "value": 1.9375,
             "unit": "rem"
           }
         },
-        "$description": "67 px · step 5"
+        "$description": "31 px · step 4"
       }
     },
     "height": {
       "100": {
+        "$type": "dimension",
+        "$value": {
+          "value": 15.5,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.foundry.rem": {
+            "value": 0.96875,
+            "unit": "rem"
+          }
+        },
+        "$description": "15.5 px · step -2"
+      },
+      "200": {
         "$type": "dimension",
         "$value": {
           "value": 19,
@@ -133,7 +147,21 @@
         },
         "$description": "19 px · step -1"
       },
-      "200": {
+      "300": {
+        "$type": "dimension",
+        "$value": {
+          "value": 21,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.foundry.rem": {
+            "value": 1.3125,
+            "unit": "rem"
+          }
+        },
+        "$description": "21 px · step 0"
+      },
+      "400": {
         "$type": "dimension",
         "$value": {
           "value": 24,
@@ -145,9 +173,23 @@
             "unit": "rem"
           }
         },
-        "$description": "24 px · step 0"
+        "$description": "24 px · step 1"
       },
-      "300": {
+      "500": {
+        "$type": "dimension",
+        "$value": {
+          "value": 26.5,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.foundry.rem": {
+            "value": 1.65625,
+            "unit": "rem"
+          }
+        },
+        "$description": "26.5 px · step 2"
+      },
+      "600": {
         "$type": "dimension",
         "$value": {
           "value": 30,
@@ -159,149 +201,107 @@
             "unit": "rem"
           }
         },
-        "$description": "29.8 px · step 1"
-      },
-      "400": {
-        "$type": "dimension",
-        "$value": {
-          "value": 37.5,
-          "unit": "px"
-        },
-        "$extensions": {
-          "com.foundry.rem": {
-            "value": 2.3438,
-            "unit": "rem"
-          }
-        },
-        "$description": "37.5 px · step 2"
-      },
-      "500": {
-        "$type": "dimension",
-        "$value": {
-          "value": 48,
-          "unit": "px"
-        },
-        "$extensions": {
-          "com.foundry.rem": {
-            "value": 3,
-            "unit": "rem"
-          }
-        },
-        "$description": "47.9 px · step 3"
-      },
-      "600": {
-        "$type": "dimension",
-        "$value": {
-          "value": 60,
-          "unit": "px"
-        },
-        "$extensions": {
-          "com.foundry.rem": {
-            "value": 3.75,
-            "unit": "rem"
-          }
-        },
-        "$description": "60.2 px · step 4"
+        "$description": "30 px · step 3"
       },
       "700": {
         "$type": "dimension",
         "$value": {
-          "value": 73.5,
+          "value": 34,
           "unit": "px"
         },
         "$extensions": {
           "com.foundry.rem": {
-            "value": 4.5938,
+            "value": 2.125,
             "unit": "rem"
           }
         },
-        "$description": "73.7 px · step 5"
+        "$description": "34 px · step 4"
       }
     },
     "spacing": {
       "100": {
         "$type": "dimension",
         "$value": {
-          "value": 1.5,
+          "value": 0,
           "unit": "px"
         },
         "$extensions": {
           "com.foundry.rem": {
-            "value": 0.0938,
+            "value": 0,
             "unit": "rem"
           }
         },
-        "$description": "1.4 px · step -1"
+        "$description": "0 px · step 4"
       },
       "200": {
         "$type": "dimension",
         "$value": {
-          "value": 1.5,
+          "value": 0,
           "unit": "px"
         },
         "$extensions": {
           "com.foundry.rem": {
-            "value": 0.0938,
+            "value": 0,
             "unit": "rem"
           }
         },
-        "$description": "1.6 px · step 0"
+        "$description": "0 px · step 3"
       },
       "300": {
         "$type": "dimension",
         "$value": {
-          "value": 1.5,
+          "value": 0,
           "unit": "px"
         },
         "$extensions": {
           "com.foundry.rem": {
-            "value": 0.0938,
+            "value": 0,
             "unit": "rem"
           }
         },
-        "$description": "1.7 px · step 1"
+        "$description": "0 px · step 2"
       },
       "400": {
         "$type": "dimension",
         "$value": {
-          "value": 1.5,
+          "value": 0,
           "unit": "px"
         },
         "$extensions": {
           "com.foundry.rem": {
-            "value": 0.0938,
+            "value": 0,
             "unit": "rem"
           }
         },
-        "$description": "1.7 px · step 2"
+        "$description": "0 px · step 1"
       },
       "500": {
         "$type": "dimension",
         "$value": {
-          "value": 1.5,
+          "value": 0,
           "unit": "px"
         },
         "$extensions": {
           "com.foundry.rem": {
-            "value": 0.0938,
+            "value": 0,
             "unit": "rem"
           }
         },
-        "$description": "1.5 px · step 3"
+        "$description": "0 px · step 0"
       },
       "600": {
         "$type": "dimension",
         "$value": {
-          "value": 1,
+          "value": 0,
           "unit": "px"
         },
         "$extensions": {
           "com.foundry.rem": {
-            "value": 0.0625,
+            "value": 0,
             "unit": "rem"
           }
         },
-        "$description": "1 px · step 4"
+        "$description": "0 px · step -1"
       },
       "700": {
         "$type": "dimension",
@@ -315,7 +315,7 @@
             "unit": "rem"
           }
         },
-        "$description": "0 px · step 5"
+        "$description": "0 px · step -2"
       }
     },
     "weight": {

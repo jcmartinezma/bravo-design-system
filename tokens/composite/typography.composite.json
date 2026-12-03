@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/dtcg-format.schema.json",
   "typo": {
-    "$description": "Composite typography styles. Token refs for face/size/weight/leading; literals for CSS font props not in the token set (style, variant, width/stretch).",
+    "$description": "Composite typography styles. Token refs for face, size, weight, and leading; literals for CSS font props not in the token set (style, variant, width/stretch).",
     "heading": {
       "1": {
         "$type": "typography",
@@ -9,7 +9,7 @@
         "$value": {
           "fontStyle": "normal",
           "fontVariant": "normal",
-          "fontWeight": "{text.weight.extrabold}",
+          "fontWeight": "{text.weight.bold}",
           "fontWidth": "normal",
           "fontSize": "{text.size.3xl}",
           "lineHeight": "{text.leading.3xl}",
@@ -24,8 +24,8 @@
           "fontVariant": "normal",
           "fontWeight": "{text.weight.bold}",
           "fontWidth": "normal",
-          "fontSize": "{text.size.xl}",
-          "lineHeight": "{text.leading.xl}",
+          "fontSize": "{text.size.2xl}",
+          "lineHeight": "{text.leading.2xl}",
           "fontFamily": "{text.face.base}"
         }
       },
@@ -35,10 +35,10 @@
         "$value": {
           "fontStyle": "normal",
           "fontVariant": "normal",
-          "fontWeight": "{text.weight.bold}",
+          "fontWeight": "{text.weight.medium}",
           "fontWidth": "normal",
-          "fontSize": "{text.size.lg}",
-          "lineHeight": "{text.leading.lg}",
+          "fontSize": "{text.size.xl}",
+          "lineHeight": "{text.leading.xl}",
           "fontFamily": "{text.face.base}"
         }
       },
@@ -48,10 +48,10 @@
         "$value": {
           "fontStyle": "normal",
           "fontVariant": "normal",
-          "fontWeight": "{text.weight.bold}",
+          "fontWeight": "{text.weight.normal}",
           "fontWidth": "normal",
-          "fontSize": "{text.size.md}",
-          "lineHeight": "{text.leading.md}",
+          "fontSize": "{text.size.lg}",
+          "lineHeight": "{text.leading.lg}",
           "fontFamily": "{text.face.base}"
         }
       }
@@ -64,8 +64,21 @@
         "fontVariant": "normal",
         "fontWeight": "{text.weight.normal}",
         "fontWidth": "normal",
+        "fontSize": "{text.size.md}",
+        "lineHeight": "{text.leading.md}",
+        "fontFamily": "{text.face.base}"
+      }
+    },
+    "body-small": {
+      "$type": "typography",
+      "$description": "Default body for dashboards: tables, forms, cards and menus",
+      "$value": {
+        "fontStyle": "normal",
+        "fontVariant": "normal",
+        "fontWeight": "{text.weight.normal}",
+        "fontWidth": "normal",
         "fontSize": "{text.size.sm}",
-        "lineHeight": "{text.leading.lg}",
+        "lineHeight": "{text.leading.sm}",
         "fontFamily": "{text.face.base}"
       }
     },
@@ -75,9 +88,9 @@
       "$value": {
         "fontStyle": "normal",
         "fontVariant": "normal",
-        "fontWeight": "{text.weight.normal}",
+        "fontWeight": "{text.weight.semibold}",
         "fontWidth": "normal",
-        "fontSize": "{text.size.xs}",
+        "fontSize": "{text.size.sm}",
         "lineHeight": "{text.leading.sm}",
         "fontFamily": "{text.face.base}"
       }
@@ -91,7 +104,20 @@
         "fontWeight": "{text.weight.medium}",
         "fontWidth": "normal",
         "fontSize": "{text.size.xs}",
-        "lineHeight": "{text.leading.sm}",
+        "lineHeight": "{text.leading.xs}",
+        "fontFamily": "{text.face.base}"
+      }
+    },
+    "overline": {
+      "$type": "typography",
+      "$description": "Captions, small text, etc.",
+      "$value": {
+        "fontStyle": "normal",
+        "fontVariant": "normal",
+        "fontWeight": "{text.weight.medium}",
+        "fontWidth": "normal",
+        "fontSize": "{text.size.xs}",
+        "lineHeight": "{text.leading.xs}",
         "fontFamily": "{text.face.base}"
       }
     },

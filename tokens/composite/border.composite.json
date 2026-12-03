@@ -5,7 +5,7 @@
       "$type": "border",
       "$description": "border-default — default dividers and outlines. Style is a literal string — core has no border-style tokens.",
       "$value": {
-        "color": "{color.border.neutral}",
+        "color": "{color.border.neutral.base.idle.default}",
         "width": "{border.width.sm}",
         "style": "solid"
       }
@@ -14,7 +14,7 @@
       "$type": "border",
       "$description": "border-strong — emphasis outlines",
       "$value": {
-        "color": "{color.border.neutral.strong}",
+        "color": "{color.border.neutral.base.idle.strong}",
         "width": "{border.width.md}",
         "style": "solid"
       }

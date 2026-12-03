@@ -1,12 +1,17 @@
 {
   "$schema": "../../schemas/dtcg-format.schema.json",
   "shadow": {
-    "$description": "Composite elevation shadows. offsetX is 0 (no shadow.x in core). Color uses core gray.950 — Figma Semantic has no color/shadow/* roles.",
+    "$description": "Composite elevation shadows and the focus ring. offsetX is 0. Drop-shadow color is black; alpha matches shadow.opacity.100–300.",
     "$type": "shadow",
     "sm": {
       "$description": "shadow-sm — subtle elevation (cards, menus)",
       "$value": {
-        "color": "{color.gray.950}",
+        "color": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.06,
+          "hex": "#000000"
+        },
         "offsetX": {
           "value": 0,
           "unit": "px"
@@ -19,7 +24,12 @@
     "md": {
       "$description": "shadow-md — medium elevation (modals, popovers)",
       "$value": {
-        "color": "{color.gray.950}",
+        "color": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.08,
+          "hex": "#000000"
+        },
         "offsetX": {
           "value": 0,
           "unit": "px"
@@ -32,7 +42,12 @@
     "lg": {
       "$description": "shadow-lg — strong elevation (dialogs, overlays)",
       "$value": {
-        "color": "{color.gray.950}",
+        "color": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.11,
+          "hex": "#000000"
+        },
         "offsetX": {
           "value": 0,
           "unit": "px"
@@ -41,6 +56,49 @@
         "blur": "{shadow.blur.300}",
         "spread": "{shadow.spread.300}"
       }
+    },
+    "focus": {
+      "$description": "Apply for the outline ring of focused components.",
+      "$value": [
+        {
+          "color": "{color.outline}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 3,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "{color.bg.surface.canvas}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          }
+        }
+      ]
     }
   }
 }

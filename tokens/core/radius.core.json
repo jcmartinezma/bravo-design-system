@@ -43,12 +43,12 @@
     "300": {
       "$type": "dimension",
       "$value": {
-        "value": 12,
+        "value": 16,
         "unit": "px"
       },
       "$extensions": {
         "com.foundry.rem": {
-          "value": 0.75,
+          "value": 1,
           "unit": "rem"
         }
       }
