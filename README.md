@@ -1,7 +1,7 @@
 ![Bravo](public/screenshot.png)
 
 # Bravo Design System
-**v0.2.0**
+**v0.2.1**
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Starter pack](https://img.shields.io/badge/starter--pack-green.svg)](docs/README.md)

@@ -2,7 +2,7 @@
   "name": "bravo-design-system",
   "author": "JCMartínez",
   "repository": "https://github.com/jcmartinezma/bravo-design-system",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Bravo Design System - Tokens and React components",
   "license": "GPL-3.0",
   "type": "module",
